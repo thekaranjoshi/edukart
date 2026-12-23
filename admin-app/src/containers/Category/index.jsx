@@ -163,7 +163,7 @@ const Category = () => {
             <Container>
                 <Row>
                     <Col md={12}>
-                        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between' }}>
+                        <div className="pageHeader">
                             <h3>Category</h3>
                             <div className="actionBtnContainer">
                                 <span>Actions: </span>
@@ -179,6 +179,8 @@ const Category = () => {
                 {category.error && <Alert variant="danger">{category.error}</Alert>}
                 <Row>
                     <Col md={12}>
+                        <div className="panel categoryPanel">
+                        {category.categories.length === 0 && <p className="emptyNote">No categories yet.</p>}
                         <CheckboxTree
                             nodes={renderCategories(category.categories)}
                             checked={checked}
@@ -194,6 +196,7 @@ const Category = () => {
                                 expandOpen: <IoIosArrowDown />
                             }}
                         />
+                        </div>
                     </Col>
                 </Row>
             </Container>

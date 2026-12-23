@@ -121,15 +121,19 @@ const NewPage = () => {
 
     return (
         <Layout sidebar>
-            <h3>Page</h3>
-            <p>Create or replace the banner page of a category whose type is "Page".</p>
+            <div className="pageHeader">
+                <h3>Page</h3>
+            </div>
             {saved && <Alert variant="success">Page saved.</Alert>}
-            {
-                page.loading ?
-                <p>Creating Page...please wait</p>
-                :
-                <Button variant="dark" size="sm" onClick={openModal}>Create Page</Button>
-            }
+            <div className="panel">
+                <p>Create or replace the banner page of a category whose type is "Page".</p>
+                {
+                    page.loading ?
+                    <p className="mb-0">Creating Page...please wait</p>
+                    :
+                    <Button variant="dark" size="sm" onClick={openModal}>Create Page</Button>
+                }
+            </div>
             {renderCreatePageModal()}
         </Layout>
     )

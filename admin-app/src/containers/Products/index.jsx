@@ -66,7 +66,7 @@ const Products = () => {
 
   const renderProducts = () => {
     return (
-      <Table style={{ fontSize: 12 }} responsive>
+      <Table className="productTable" responsive hover>
         <thead>
           <tr>
             <th>S.No.</th>
@@ -81,27 +81,38 @@ const Products = () => {
           {product.products.map((item, i) => (
             <tr key={item._id}>
               <td>{i + 1}.</td>
-              <td>{item.name}</td>
-              <td>{item.price}</td>
+              <td>
+                <div className="productName">
+                  {item.productPictures?.[0] && <img className="rowThumb" src={item.productPictures[0].img} alt="" />}
+                  {item.name}
+                </div>
+              </td>
+              <td>₹{item.price.toLocaleString("en-IN")}</td>
               <td>{item.quantity}</td>
               <td>{item.category?.name || "-"}</td>
               <td className="rowActions">
-                <button type="button" onClick={() => setProductDetails(item)}>
-                  info
+                <button type="button" className="btn btn-sm btn-outline-primary" onClick={() => setProductDetails(item)}>
+                  Info
                 </button>
                 <button
                   type="button"
+                  className="btn btn-sm btn-outline-danger"
                   onClick={() => {
                     if (window.confirm(`Delete "${item.name}"?`)) {
                       dispatch(deleteProductById({ productId: item._id }));
                     }
                   }}
                 >
-                  del
+                  Delete
                 </button>
               </td>
             </tr>
           ))}
+          {product.products.length === 0 && (
+            <tr>
+              <td colSpan={6}><p className="emptyNote">No products yet.</p></td>
+            </tr>
+          )}
         </tbody>
       </Table>
     );
@@ -189,14 +200,14 @@ const Products = () => {
       <Container>
         <Row>
           <Col md={12}>
-            <div style={{ display: "flex", justifyContent: "space-between" }}>
+            <div className="pageHeader">
               <h3>Products</h3>
-              <button type="button" className="btn btn-dark btn-sm align-self-center" onClick={handleShow}>Add</button>
+              <button type="button" className="btn btn-dark btn-sm" onClick={handleShow}>Add</button>
             </div>
           </Col>
         </Row>
         <Row>
-          <Col>{renderProducts()}</Col>
+          <Col><div className="panel tablePanel">{renderProducts()}</div></Col>
         </Row>
       </Container>
       {renderAddProductModal()}

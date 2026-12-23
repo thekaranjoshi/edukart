@@ -3,6 +3,7 @@ import Header from '../Header';
 import DemoNotice from '../DemoNotice';
 import { Container, Row, Col } from 'react-bootstrap';
 import { NavLink } from 'react-router';
+import { IoIosHome, IoIosBrowsers, IoIosList, IoIosPricetags, IoIosCart } from 'react-icons/io';
 import './style.css';
 
 /**
@@ -20,11 +21,11 @@ const Layout = (props) => {
           <Row>
             <Col md={2} className="sidebar">
               <ul>
-                <li><NavLink end to={`/`}>Home</NavLink></li>
-                <li><NavLink to={`/page`}>Page</NavLink></li>
-                <li><NavLink to={`/category`}>Category</NavLink></li>
-                <li><NavLink to={`/products`}>Products</NavLink></li>
-                <li><NavLink to={`/orders`}>Orders</NavLink></li>
+                <li><NavLink end to={`/`}><IoIosHome /> Home</NavLink></li>
+                <li><NavLink to={`/page`}><IoIosBrowsers /> Page</NavLink></li>
+                <li><NavLink to={`/category`}><IoIosList /> Category</NavLink></li>
+                <li><NavLink to={`/products`}><IoIosPricetags /> Products</NavLink></li>
+                <li><NavLink to={`/orders`}><IoIosCart /> Orders</NavLink></li>
               </ul>
             </Col>
             <Col md={{ span: 10, offset: 2 }} className="content">

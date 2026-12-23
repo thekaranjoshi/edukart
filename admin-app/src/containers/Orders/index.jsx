@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { updateOrder } from "../../actions";
 import Layout from "../../components/Layout";
 import Card from "../../components/UI/Card";
+import formatDate from "../../helpers/formatDate";
 import { Alert } from "react-bootstrap";
 
 import "./style.css";
@@ -23,21 +24,20 @@ const Orders = () => {
     setTypes((current) => ({ ...current, [orderId]: "" }));
   };
 
-  const formatDate = (date) => {
-    if (date) {
-      const d = new Date(date);
-      return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
-    }
-    return "";
-  };
-
   return (
     <Layout sidebar>
-      <h3>Orders</h3>
+      <div className="pageHeader">
+        <h3>Orders</h3>
+      </div>
       {order.error && <Alert variant="danger">{order.error}</Alert>}
-      {order.orders.length === 0 && <p>No orders yet.</p>}
+      {order.orders.length === 0 && <div className="panel"><p className="emptyNote">No orders yet.</p></div>}
       {order.orders.map((orderItem) => (
-        <Card style={{ margin: "10px 0" }} key={orderItem._id} headerLeft={orderItem.orderId}>
+        <Card
+          className="card orderPanel"
+          key={orderItem._id}
+          headerLeft={orderItem.orderId}
+          headerRight={<span className="statusPill">{orderItem.orderStatus.filter((s) => s.isCompleted).pop()?.type}</span>}
+        >
           <div className="orderSummary">
             <div>
               <div className="title">Items</div>
@@ -50,11 +50,13 @@ const Orders = () => {
             <div>
               <span className="title">Total Price</span>
               <br />
-              <span className="value">₹{orderItem.totalAmount}</span>
+              <span className="value">₹{orderItem.totalAmount.toLocaleString("en-IN")}</span>
             </div>
             <div>
               <span className="title">Payment Type</span> <br />
-              <span className="value">{orderItem.paymentType}</span>
+              <span className="value">
+                {orderItem.paymentType === "cod" ? "Cash on delivery" : orderItem.paymentType}
+              </span>
             </div>
             <div>
               <span className="title">Payment Status</span> <br />
@@ -94,7 +96,7 @@ const Orders = () => {
             </select>
             {/* button to confirm action */}
             <button type="button" className="btn btn-dark btn-sm" onClick={() => onOrderUpdate(orderItem._id)}>
-              confirm
+              Confirm
             </button>
           </div>
         </Card>

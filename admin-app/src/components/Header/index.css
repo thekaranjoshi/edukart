@@ -1,6 +1,31 @@
+.adminNav{
+    background: var(--brand-dark);
+    z-index: 1030;
+}
+.adminBrand{
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 700;
+}
+.adminBrand img{
+    width: 28px;
+    height: 28px;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 7px;
+}
 .signout{
     background: transparent;
     border: 0;
     text-align: left;
     margin-right: 16px;
+}
+.adminUser{
+    color: #fff;
+    font-size: var(--fs-sm);
+    align-self: center;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 3px 12px;
+    width: fit-content;
 }

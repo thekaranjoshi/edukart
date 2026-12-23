@@ -33,8 +33,9 @@ const Signin = () => {
     return (
         <Layout>
             <Container>
-                <Row style={{ marginTop: '40px' }}>
-                    <Col md={{span: 6, offset: 3}}>
+                <Row className="justify-content-center" style={{ marginTop: '32px' }}>
+                    <Col md={7} lg={5} className="panel">
+                        <h4 style={{ fontWeight: 700, marginBottom: 16 }}>Admin sign in</h4>
                         {isDemo && (
                             <Alert variant="info">
                                 Demo admin: <b>{DEMO_ACCOUNTS.admin.email}</b> / <b>{DEMO_ACCOUNTS.admin.password}</b>{' '}
@@ -60,7 +61,7 @@ const Signin = () => {
                                 type="password"
                                 onChange={(e) => setPassword(e.target.value)}
                             />
-                            <Button variant="primary" type="submit">
+                            <Button variant="primary" type="submit" className="w-100">
                                 Login
                             </Button>
                         </Form>

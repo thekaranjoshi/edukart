@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { Provider } from 'react-redux';
 import { BrowserRouter, HashRouter } from 'react-router';
 import 'bootstrap/dist/css/bootstrap.min.css';
+import '../../shared/theme.css';
 import './index.css';
 import App from './App';
 import store from './store';

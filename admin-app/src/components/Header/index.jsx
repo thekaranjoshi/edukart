@@ -25,16 +25,17 @@ const Header = () => {
         <button type="button" className="nav-link signout" onClick={logout}>
           Signout
         </button>
-        <div className="navbar-brand">{auth.user.fullName}</div>
+        <div className="adminUser">{auth.user.fullName}</div>
       </Nav>
     );
   };
 
   return (
-    <Navbar collapseOnSelect fixed="top" expand="lg" bg="dark" data-bs-theme="dark" style={{ zIndex: 1030 }}>
+    <Navbar collapseOnSelect fixed="top" expand="lg" data-bs-theme="dark" className="adminNav">
       <Container fluid>
-        <Link to="/" className="navbar-brand">
-          Admin Dashboard
+        <Link to="/" className="navbar-brand adminBrand">
+          <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="" />
+          EduKart Admin
         </Link>
         <Navbar.Toggle aria-controls="responsive-navbar-nav" />
         <Navbar.Collapse id="responsive-navbar-nav">

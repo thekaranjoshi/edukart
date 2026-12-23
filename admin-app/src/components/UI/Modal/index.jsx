@@ -23,7 +23,6 @@ const NewModal = (props) => {
         ) : (
           <Button
             variant="dark"
-            style={{ backgroundColor: "#333" }}
             className="btn-sm"
             onClick={props.onSubmit || props.handleClose}
           >

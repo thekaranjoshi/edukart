@@ -1,17 +1,27 @@
+.card.orderPanel{
+    margin: 0 0 14px;
+}
+.orderPanel .cardHeader{
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
 .orderSummary{
     display: flex;
     flex-wrap: wrap;
     gap: 16px 40px;
     justify-content: space-between;
-    padding: 24px;
-    align-items: center;
+    padding: 20px 24px 4px;
+    align-items: flex-start;
 }
 .orderActions{
     box-sizing: border-box;
-    padding: 24px 40px 40px;
+    padding: 8px 40px 28px;
     display: flex;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 14px;
     align-items: center;
 }
 .orderTrackBox{
@@ -26,12 +36,12 @@
 .orderStatus{
     width: 33.33%;
     height: 5px;
-    background: #777;
+    background: var(--line);
     position: relative;
-    font-size: 12px;
+    font-size: var(--fs-xs);
 }
 .orderStatus.active{
-    background: #26A541;
+    background: var(--success);
 }
 .orderStatus:last-child{
     width: 0;
@@ -41,32 +51,54 @@
     height: 15px;
     position: absolute;
     border-radius: 8px;
-    background-color: #777;
+    background-color: #c3c8d6;
     top: -5px;
 }
 .orderStatus .point.active{
-    background-color: #26A541;
+    background-color: var(--success);
 }
 .orderInfo{
-    height: 60px;
+    height: 66px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
     position: absolute;
-    top: -26px;
+    top: -28px;
     transform: translateX(-50%);
     white-space: nowrap;
+}
+.orderInfo .status{
+    text-transform: capitalize;
+    font-weight: 700;
+    color: var(--muted);
+}
+.orderStatus.active .status{
+    color: var(--success);
+}
+.orderInfo .date{
+    font-size: 10px;
+    color: var(--muted);
 }
 .statusSelect{
     width: auto;
 }
 
 .title{
-    font-size: 14px;
-    font-weight: 600;
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
 }
-.value{
-    font-size: 12px;
-    text-transform: capitalize;
+.orderSummary .value{
+    font-size: var(--fs-sm);
+}
+
+@media (max-width: 600px) {
+    .orderActions{
+        padding: 8px 28px 24px;
+    }
+    .orderTrackBox{
+        flex-basis: 100%;
+    }
 }
