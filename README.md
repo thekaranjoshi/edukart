@@ -2,7 +2,7 @@
 
 A small online store for student supplies, built with the MERN stack: a shop, an admin dashboard and a REST API.
 
-Originally built by me as my final-semester college project (January-April 2021); updated in 2026 with AI assistance (Claude) for security fixes, dependency upgrades and a demo mode.
+Originally built by me as my final-semester college project (January-April 2021); updated in 2026 with AI assistance (Claude) for security fixes, dependency upgrades, a demo mode and a design refresh.
 
 **Live demo:** [shop](https://thekaranjoshi.github.io/edukart/) · [admin dashboard](https://thekaranjoshi.github.io/edukart/admin/)
 
@@ -17,13 +17,17 @@ All products and images are invented. No real payments are taken and nothing is 
 
 ## Screenshots
 
-| Home | Price bands |
+| Home | Product |
 | --- | --- |
-| ![Home page](docs/screenshots/home.png) | ![Store page](docs/screenshots/store.png) |
+| ![Home page](docs/screenshots/home.png) | ![Product page](docs/screenshots/product.png) |
 
-| Checkout | Mobile |
+| Price bands | Checkout |
 | --- | --- |
-| ![Checkout](docs/screenshots/checkout.png) | <img src="docs/screenshots/mobile.png" alt="Home page on a phone" width="240"> |
+| ![Store page](docs/screenshots/store.png) | ![Checkout](docs/screenshots/checkout.png) |
+
+On a phone:
+
+<img src="docs/screenshots/mobile.png" alt="Home page on a phone" width="240">
 
 | Admin: products | Admin: orders |
 | --- | --- |
