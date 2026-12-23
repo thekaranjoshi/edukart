@@ -1,0 +1,11 @@
+{
+  "name": "edukart",
+  "private": true,
+  "scripts": {
+    "install:all": "npm ci --prefix backend && npm ci --prefix frontend && npm ci --prefix admin-app",
+    "build": "npm run build --prefix frontend && npm run build --prefix admin-app",
+    "build:demo": "npm run build:demo --prefix frontend && npm run build:demo --prefix admin-app",
+    "preview:demo": "npm run preview:demo --prefix frontend"
+  },
+  "engines": { "node": ">=22.22" }
+}

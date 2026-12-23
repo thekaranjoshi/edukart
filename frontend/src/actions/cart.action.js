@@ -1,139 +1,90 @@
 import axios from "../helpers/axios";
 import { cartConstants } from "./constants";
 import store from "../store";
+import { session } from "../helpers/session";
 
 const getCartItems = () => {
   return async (dispatch) => {
     try {
       dispatch({ type: cartConstants.ADD_TO_CART_REQUEST });
       const res = await axios.post(`/user/getCartItems`);
-      if (res.status === 200) {
-        const { cartItems } = res.data;
-        console.log({ getCartItems: cartItems });
-        if (cartItems) {
-          dispatch({
-            type: cartConstants.ADD_TO_CART_SUCCESS,
-            payload: { cartItems },
-          });
-        }
+      const { cartItems } = res.data;
+      if (cartItems) {
+        dispatch({ type: cartConstants.ADD_TO_CART_SUCCESS, payload: { cartItems } });
       }
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
   };
 };
 
 export const addToCart = (product, newQty = 1) => {
   return async (dispatch) => {
-    const {
-      cart: { cartItems },
-      auth,
-    } = store.getState();
-    //console.log('action::products', products);
-    //const product = action.payload.product;
-    //const products = state.products;
-    const qty = cartItems[product._id]
-      ? parseInt(cartItems[product._id].qty + newQty)
-      : 1;
-    cartItems[product._id] = {
-      ...product,
-      qty,
-    };
+    const { cart, auth } = store.getState();
+    const current = cart.cartItems[product._id];
+    const qty = current ? current.qty + newQty : 1;
+    if (qty < 1) return;
+    const cartItems = { ...cart.cartItems, [product._id]: { ...product, qty } };
 
-    if (auth.authenticate) {
-      dispatch({ type: cartConstants.ADD_TO_CART_REQUEST });
-      const payload = {
-        // cartItems: Object.keys(cartItems).map((key, index) => {
-        //     return {
-        //         quantity: cartItems[key].qty,
-        //         product: cartItems[key]._id
-        //     }
-        // })
-        cartItems: [
-          {
-            product: product._id,
-            quantity: qty,
-          },
-        ],
-      };
-      console.log(payload);
-      const res = await axios.post(`/user/cart/addtocart`, payload);
-      console.log(res);
-      if (res.status === 201) {
-        dispatch(getCartItems());
-      }
-    } else {
-      localStorage.setItem("cart", JSON.stringify(cartItems));
+    // show the change at once, then save it
+    dispatch({ type: cartConstants.ADD_TO_CART_SUCCESS, payload: { cartItems } });
+
+    if (!auth.authenticate) {
+      session.saveGuestCart(cartItems);
+      return;
     }
-
-    console.log("addToCart::", cartItems);
-
-    dispatch({
-      type: cartConstants.ADD_TO_CART_SUCCESS,
-      payload: { cartItems },
-    });
+    try {
+      await axios.post(`/user/cart/addtocart`, { cartItems: [{ product: product._id, quantity: qty }] });
+      await dispatch(getCartItems());
+    } catch (error) {
+      console.error(error);
+    }
   };
 };
 
-export const removeCartItem = (payload) => {
+export const removeCartItem = ({ productId }) => {
   return async (dispatch) => {
+    const { cart, auth } = store.getState();
+    if (!auth.authenticate) {
+      const { [productId]: removed, ...cartItems } = cart.cartItems;
+      session.saveGuestCart(cartItems);
+      dispatch({ type: cartConstants.ADD_TO_CART_SUCCESS, payload: { cartItems } });
+      return;
+    }
     try {
       dispatch({ type: cartConstants.REMOVE_CART_ITEM_REQUEST });
-      const res = await axios.post(`/user/cart/removeItem`, { payload });
-      if (res.status === 202) {
-        dispatch({ type: cartConstants.REMOVE_CART_ITEM_SUCCESS });
-        dispatch(getCartItems());
-      } else {
-        const { error } = res.data;
-        dispatch({
-          type: cartConstants.REMOVE_CART_ITEM_FAILURE,
-          payload: { error },
-        });
-      }
+      await axios.post(`/user/cart/removeItem`, { payload: { productId } });
+      dispatch({ type: cartConstants.REMOVE_CART_ITEM_SUCCESS });
+      await dispatch(getCartItems());
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
   };
 };
 
+// loads the saved cart; a guest cart is moved into the account after login
 export const updateCart = () => {
   return async (dispatch) => {
     const { auth } = store.getState();
-    let cartItems = localStorage.getItem("cart")
-      ? JSON.parse(localStorage.getItem("cart"))
-      : null;
+    const guestCart = session.guestCart();
 
-    console.log("upppppppppp");
-
-    if (auth.authenticate) {
-      localStorage.removeItem("cart");
-      //dispatch(getCartItems());
-      if (cartItems) {
-        const payload = {
-          cartItems: Object.keys(cartItems).map((key, index) => {
-            return {
-              quantity: cartItems[key].qty,
-              product: cartItems[key]._id,
-            };
-          }),
-        };
-        if (Object.keys(cartItems).length > 0) {
-          const res = await axios.post(`/user/cart/addtocart`, payload);
-          if (res.status === 201) {
-            dispatch(getCartItems());
-          }
-        }
-      } else {
-        dispatch(getCartItems());
+    if (!auth.authenticate) {
+      if (guestCart) {
+        dispatch({ type: cartConstants.ADD_TO_CART_SUCCESS, payload: { cartItems: guestCart } });
       }
-    } else {
-      if (cartItems) {
-        dispatch({
-          type: cartConstants.ADD_TO_CART_SUCCESS,
-          payload: { cartItems },
-        });
+      return;
+    }
+
+    session.clearGuestCart();
+    const items = Object.values(guestCart || {}).map((item) => ({ product: item._id, quantity: item.qty }));
+    if (items.length > 0) {
+      try {
+        await axios.post(`/user/cart/addtocart`, { cartItems: items });
+      } catch (error) {
+        console.error(error);
       }
     }
+    await dispatch(getCartItems());
   };
 };
 

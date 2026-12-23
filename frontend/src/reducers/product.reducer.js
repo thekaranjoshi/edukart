@@ -14,56 +14,25 @@ const initState = {
 export default (state = initState, action) => {
   switch (action.type) {
     case productConstants.GET_PRODUCTS_BY_SLUG:
-      state = {
+      return {
         ...state,
         products: action.payload.products,
-        priceRange: action.payload.priceRange,
-        productsByPrice: {
-          ...action.payload.productsByPrice,
-        },
+        priceRange: action.payload.priceRange || {},
+        productsByPrice: action.payload.productsByPrice || {},
       };
-      break;
     case productConstants.GET_PRODUCT_PAGE_REQUEST:
-      state = {
-        ...state,
-        pageRequest: true,
-      };
-      break;
+      return { ...state, pageRequest: true, page: {} };
     case productConstants.GET_PRODUCT_PAGE_SUCCESS:
-      state = {
-        ...state,
-        page: action.payload.page,
-        pageRequest: false,
-      };
-      break;
+      return { ...state, page: action.payload.page, pageRequest: false };
     case productConstants.GET_PRODUCT_PAGE_FAILURE:
-      state = {
-        ...state,
-        pageRequest: false,
-        error: action.payload.error,
-      };
-      break;
+      return { ...state, pageRequest: false, error: action.payload.error };
     case productConstants.GET_PRODUCT_DETAILS_BY_ID_REQUEST:
-      state = {
-        ...state,
-        loading: true,
-      };
-      break;
+      return { ...state, loading: true, error: null };
     case productConstants.GET_PRODUCT_DETAILS_BY_ID_SUCCESS:
-      state = {
-        ...state,
-        loading: false,
-        productDetails: action.payload.productDetails,
-      };
-      break;
+      return { ...state, loading: false, productDetails: action.payload.productDetails };
     case productConstants.GET_PRODUCT_DETAILS_BY_ID_FAILURE:
-      state = {
-        ...state,
-        loading: false,
-        error: action.payload.error,
-      };
-      break;
+      return { ...state, loading: false, productDetails: {}, error: action.payload.error };
+    default:
+      return state;
   }
-
-  return state;
 };

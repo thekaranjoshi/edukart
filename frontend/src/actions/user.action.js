@@ -1,115 +1,60 @@
 import { cartConstants, userConstants } from "./constants";
-import axios from "../helpers/axios";
+import axios, { errorMessage } from "../helpers/axios";
 
 export const getAddress = () => {
   return async (dispatch) => {
+    dispatch({ type: userConstants.GET_USER_ADDRESS_REQUEST });
     try {
       const res = await axios.post(`/user/getaddress`);
-      dispatch({ type: userConstants.GET_USER_ADDRESS_REQUEST });
-      if (res.status === 200) {
-        const {
-          userAddress: { address },
-        } = res.data;
-        dispatch({
-          type: userConstants.GET_USER_ADDRESS_SUCCESS,
-          payload: { address },
-        });
-      } else {
-        const { error } = res.data;
-        dispatch({
-          type: userConstants.GET_USER_ADDRESS_FAILURE,
-          payload: { error },
-        });
-      }
+      const { userAddress: { address } } = res.data;
+      dispatch({ type: userConstants.GET_USER_ADDRESS_SUCCESS, payload: { address } });
     } catch (error) {
-      console.log(error);
+      dispatch({ type: userConstants.GET_USER_ADDRESS_FAILURE, payload: { error: errorMessage(error) } });
     }
   };
 };
 
+// returns the saved address, or null if it was rejected
 export const addAddress = (payload) => {
   return async (dispatch) => {
+    dispatch({ type: userConstants.ADD_USER_ADDRESS_REQUEST });
     try {
       const res = await axios.post(`/user/address/create`, { payload });
-      dispatch({ type: userConstants.ADD_USER_ADDRESS_REQUEST });
-      if (res.status === 201) {
-        console.log(res);
-        const {
-          address: { address },
-        } = res.data;
-        dispatch({
-          type: userConstants.ADD_USER_ADDRESS_SUCCESS,
-          payload: { address },
-        });
-      } else {
-        const { error } = res.data;
-        dispatch({
-          type: userConstants.ADD_USER_ADDRESS_FAILURE,
-          payload: { error },
-        });
-      }
+      const { address: { address } } = res.data;
+      dispatch({ type: userConstants.ADD_USER_ADDRESS_SUCCESS, payload: { address } });
+      const id = payload.address._id;
+      return id ? address.find((adr) => adr._id === id) : address[address.length - 1];
     } catch (error) {
-      console.log(error);
+      dispatch({ type: userConstants.ADD_USER_ADDRESS_FAILURE, payload: { error: errorMessage(error) } });
+      return null;
     }
   };
 };
 
 export const addOrder = (payload) => {
   return async (dispatch) => {
+    dispatch({ type: userConstants.ADD_USER_ORDER_REQUEST });
     try {
       const res = await axios.post(`/addOrder`, payload);
-      dispatch({ type: userConstants.ADD_USER_ORDER_REQUEST });
-      if (res.status === 201) {
-        console.log(res);
-        const { order } = res.data;
-        dispatch({
-          type: cartConstants.RESET_CART,
-        });
-        dispatch({
-          type: userConstants.ADD_USER_ORDER_SUCCESS,
-          payload: { order },
-        });
-        // const {
-        //   address: { address },
-        // } = res.data;
-        // dispatch({
-        //   type: userConstants.ADD_USER_ADDRESS_SUCCESS,
-        //   payload: { address },
-        // });
-      } else {
-        const { error } = res.data;
-        dispatch({
-          type: userConstants.ADD_USER_ORDER_FAILURE,
-          payload: { error },
-        });
-      }
+      const { order } = res.data;
+      dispatch({ type: cartConstants.RESET_CART });
+      dispatch({ type: userConstants.ADD_USER_ORDER_SUCCESS, payload: { order } });
+      return order;
     } catch (error) {
-      console.log(error);
+      dispatch({ type: userConstants.ADD_USER_ORDER_FAILURE, payload: { error: errorMessage(error) } });
+      return null;
     }
   };
 };
 
 export const getOrders = () => {
   return async (dispatch) => {
+    dispatch({ type: userConstants.GET_USER_ORDER_REQUEST });
     try {
       const res = await axios.get(`/getOrders`);
-      dispatch({ type: userConstants.GET_USER_ORDER_REQUEST });
-      if (res.status === 200) {
-        console.log(res);
-        const { orders } = res.data;
-        dispatch({
-          type: userConstants.GET_USER_ORDER_SUCCESS,
-          payload: { orders },
-        });
-      } else {
-        const { error } = res.data;
-        dispatch({
-          type: userConstants.GET_USER_ORDER_FAILURE,
-          payload: { error },
-        });
-      }
+      dispatch({ type: userConstants.GET_USER_ORDER_SUCCESS, payload: { orders: res.data.orders } });
     } catch (error) {
-      console.log(error);
+      dispatch({ type: userConstants.GET_USER_ORDER_FAILURE, payload: { error: errorMessage(error) } });
     }
   };
 };
@@ -117,50 +62,12 @@ export const getOrders = () => {
 // single order with complete info and delivery location
 export const getOrder = (payload) => {
   return async (dispatch) => {
+    dispatch({ type: userConstants.GET_USER_ORDER_DETAILS_REQUEST });
     try {
       const res = await axios.post(`/getOrder`, payload);
-      dispatch({ type: userConstants.GET_USER_ORDER_DETAILS_REQUEST });
-      if (res.status === 200) {
-        console.log(res);
-        const { order } = res.data;
-        dispatch({
-          type: userConstants.GET_USER_ORDER_DETAILS_SUCCESS,
-          payload: { order },
-        });
-      } else {
-        const { error } = res.data;
-        dispatch({
-          type: userConstants.GET_USER_ORDER_DETAILS_FAILURE,
-          payload: { error },
-        });
-      }
+      dispatch({ type: userConstants.GET_USER_ORDER_DETAILS_SUCCESS, payload: { order: res.data.order } });
     } catch (error) {
-      console.log(error);
-    }
-  };
-};
-
-export const payment = (payload) => {
-  return async (dispatch) => {
-    try {
-      const res = await axios.post(`/payment`, payload);
-      dispatch({ type: userConstants.PAYMENT_REQUEST });
-      if (res.status === 200) {
-        console.log(res);
-        const { payment } = res.data;
-        dispatch({
-          type: userConstants.PAYMENT_SUCCESS,
-          payload: { payment },
-        });
-      } else {
-        const { error } = res.data;
-        dispatch({
-          type: userConstants.PAYMENT_FAILURE,
-          payload: { error },
-        });
-      }
-    } catch (error) {
-      console.log(error);
+      dispatch({ type: userConstants.GET_USER_ORDER_DETAILS_FAILURE, payload: { error: errorMessage(error) } });
     }
   };
 };

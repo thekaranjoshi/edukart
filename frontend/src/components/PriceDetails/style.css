@@ -1,0 +1,9 @@
+.priceDetails{
+    width: 100%;
+    max-width: 380px;
+}
+@media (max-width: 900px) {
+    .priceDetails{
+        max-width: none;
+    }
+}

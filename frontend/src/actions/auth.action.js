@@ -1,100 +1,42 @@
 import { authConstants, cartConstants } from "./constants";
-import axios from "../helpers/axios";
+import axios, { errorMessage } from "../helpers/axios";
+import { session } from "../helpers/session";
 
 // new update signup action
 export const signup = (user) => {
   return async (dispatch) => {
-    let res;
+    dispatch({ type: authConstants.SIGNUP_REQUEST });
     try {
-      dispatch({ type: authConstants.SIGNUP_REQUEST });
-      res = await axios.post(`/signup`, user);
-      if (res.status === 201) {
-        dispatch({ type: authConstants.SIGNUP_SUCCESS });
-      } else {
-        const { error } = res.data;
-        dispatch({ type: authConstants.SIGNUP_FAILURE, payload: { error } });
-      }
+      await axios.post(`/signup`, user);
+      dispatch({ type: authConstants.SIGNUP_SUCCESS });
+      return true;
     } catch (error) {
-      console.log(error);
-      const { data } = error.response;
-      dispatch({
-        type: authConstants.SIGNUP_FAILURE,
-        payload: { error: data.error },
-      });
+      dispatch({ type: authConstants.SIGNUP_FAILURE, payload: { error: errorMessage(error) } });
+      return false;
     }
   };
 };
 
-export const login = (user) => {
+export const login = (credentials) => {
   return async (dispatch) => {
     dispatch({ type: authConstants.LOGIN_REQUEST });
-    const res = await axios.post(`/signin`, {
-      ...user,
-    });
-
-    if (res.status === 200) {
+    try {
+      const res = await axios.post(`/signin`, credentials);
       const { token, user } = res.data;
-      localStorage.setItem("token", token);
-      localStorage.setItem("user", JSON.stringify(user));
-      dispatch({
-        type: authConstants.LOGIN_SUCCESS,
-        payload: {
-          token,
-          user,
-        },
-      });
-    } else {
-      if (res.status === 400) {
-        dispatch({
-          type: authConstants.LOGIN_FAILURE,
-          payload: { error: res.data.error },
-        });
-      }
-    }
-  };
-};
-
-export const fbLogin = (response) => {
-  return async (dispatch) => {
-    dispatch({ type: authConstants.fbLOGIN_REQUEST });
-    if (response) {
-      const { accessToken} = response;
-      const user={"_id":response.id,"fullName":response.name,"email":response.email,"role":"fbuser","firstName":response.name.split(" ")[0],"lastName":response.name.split(" ")[1],"username":response.userID};
-      localStorage.setItem("token", accessToken);
-      localStorage.setItem("user", JSON.stringify(user));
-      dispatch({
-        type: authConstants.fbLOGIN_SUCCESS,
-        payload: {
-          accessToken,
-          user,
-        },
-      });
-    } else {
-        dispatch({
-          type: authConstants.fbLOGIN_FAILURE,
-          payload: { error: "Something went wrong" },
-        });
+      session.start(token, user);
+      dispatch({ type: authConstants.LOGIN_SUCCESS, payload: { token, user } });
+    } catch (error) {
+      dispatch({ type: authConstants.LOGIN_FAILURE, payload: { error: errorMessage(error) } });
     }
   };
 };
 
 export const isUserLoggedIn = () => {
   return async (dispatch) => {
-    const token = localStorage.getItem("token");
-    if (token) {
-      const user = JSON.parse(localStorage.getItem("user"));
-      dispatch({
-        type: authConstants.LOGIN_SUCCESS,
-        payload: {
-          token,
-          user,
-        },
-      });
-    } else {
-      dispatch({
-        type: authConstants.LOGIN_FAILURE,
-        payload: { error: "Failed to login" },
-      });
+    const token = session.token();
+    const user = session.user();
+    if (token && user) {
+      dispatch({ type: authConstants.LOGIN_SUCCESS, payload: { token, user } });
     }
   };
 };
@@ -102,19 +44,8 @@ export const isUserLoggedIn = () => {
 export const signout = () => {
   return async (dispatch) => {
     dispatch({ type: authConstants.LOGOUT_REQUEST });
-    // localStorage.removeItem('user');
-    // localStorage.removeItem('token');
-    localStorage.clear();
+    session.clear();
     dispatch({ type: authConstants.LOGOUT_SUCCESS });
     dispatch({ type: cartConstants.RESET_CART });
-    //const res = await axios.post(`/admin/signout`);
-    // if(res.status === 200){
-
-    // }else{
-    //     dispatch({
-    //         type: authConstants.LOGOUT_FAILURE,
-    //         payload: { error: res.data.error }
-    //     });
-    // }
   };
 };

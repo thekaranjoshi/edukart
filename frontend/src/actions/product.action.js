@@ -1,68 +1,43 @@
-import axios from "../helpers/axios"
+import axios, { errorMessage } from "../helpers/axios";
 import { productConstants } from "./constants";
 
 export const getProductsBySlug = (slug) => {
     return async dispatch => {
-        const res = await axios.get(`/products/${slug}`);
-        if (res.status === 200) {
-            dispatch({
-                type: productConstants.GET_PRODUCTS_BY_SLUG,
-                payload: res.data
-            });
-        } else {
-            // dispatch({
-            //     type: 
-            // })
-        }
-    }
-}
-
-export const getProductPage = (payload) => {
-    return async dispatch => {
         try {
-            const { cid, type } = payload.params;
-            const res = await axios.get(`/page/${cid}/${type}`);
-            dispatch({ type: productConstants.GET_PRODUCT_PAGE_REQUEST });
-            if (res.status === 200) {
-                const { page } = res.data;
-                dispatch({
-                    type: productConstants.GET_PRODUCT_PAGE_SUCCESS,
-                    payload: { page }
-                });
-            } else {
-                const { error } = res.data;
-                dispatch({
-                    type: productConstants.GET_PRODUCT_PAGE_FAILURE,
-                    payload: { error }
-                });
-            }
-        } catch(error) {
-            console.log(error)
+            const res = await axios.get(`/products/${encodeURIComponent(slug)}`);
+            dispatch({ type: productConstants.GET_PRODUCTS_BY_SLUG, payload: res.data });
+        } catch (error) {
+            dispatch({ type: productConstants.GET_PRODUCTS_BY_SLUG, payload: { products: [] } });
         }
-
     }
 }
 
-export const getProductDetailsById = (payload) => {
+export const getProductPage = ({ cid }) => {
+    return async dispatch => {
+        dispatch({ type: productConstants.GET_PRODUCT_PAGE_REQUEST });
+        try {
+            const res = await axios.get(`/page/${encodeURIComponent(cid)}/page`);
+            dispatch({ type: productConstants.GET_PRODUCT_PAGE_SUCCESS, payload: { page: res.data.page } });
+        } catch (error) {
+            dispatch({ type: productConstants.GET_PRODUCT_PAGE_FAILURE, payload: { error: errorMessage(error) } });
+        }
+    }
+}
+
+export const getProductDetailsById = ({ productId }) => {
     return async dispatch => {
         dispatch({ type: productConstants.GET_PRODUCT_DETAILS_BY_ID_REQUEST });
-        let res;
         try {
-            const { productId } = payload.params;
-            res = await axios.get(`/product/${productId}`);
-            console.log(res);
+            const res = await axios.get(`/product/${encodeURIComponent(productId)}`);
             dispatch({
                 type: productConstants.GET_PRODUCT_DETAILS_BY_ID_SUCCESS,
                 payload: { productDetails: res.data.product }
             });
-
-        } catch(error) {
-            console.log(error);
+        } catch (error) {
             dispatch({
                 type: productConstants.GET_PRODUCT_DETAILS_BY_ID_FAILURE,
-                payload: { error: res.data.error }
+                payload: { error: errorMessage(error) }
             });
         }
-
     }
 }

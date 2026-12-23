@@ -1,5 +1,6 @@
 .delAdrContainer{
     display: flex;
+    flex-wrap: wrap;
     box-sizing: border-box;
 }
 .delTitle{
@@ -27,6 +28,15 @@
     padding: 20px;
 }
 
+.card.delItemCard{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 20px;
+    margin: 10px 0;
+    gap: 16px;
+}
 .delItemImgContainer{
     width: 75px;
     height: 75px;
@@ -38,9 +48,14 @@
     max-height: 100%;
     object-fit: contain;
 }
+.delTrack{
+    flex: 1 1 280px;
+    padding: 30px 30px 40px;
+}
 
 .orderTrack{
-    width: 400px;
+    width: 100%;
+    max-width: 400px;
     display: flex;
 }
 .orderStatus{
@@ -72,9 +87,11 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    align-items: center;
     position: absolute;
     top: -26px;
     transform: translateX(-50%);
+    white-space: nowrap;
 }
 
 .delItemName{
@@ -82,11 +99,25 @@
 }
 
 .orderInfo .status{
-    color: #26A541;
+    color: #777;
     text-transform: capitalize;
     font-weight: bold;
 }
 
 .orderInfo .date{
     font-size: 10px;
+}
+.delItem{
+    display: flex;
+    gap: 12px;
+    min-width: 0;
+    max-width: 100%;
+}
+.delItemText{
+    width: 220px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.orderStatus.active .status{
+    color: #26A541;
 }

@@ -1,0 +1,17 @@
+.pageTiles{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 10px 0;
+    gap: 10px;
+}
+.card.pageTile{
+    width: 370px;
+    max-width: 100%;
+    overflow: hidden;
+}
+.pageTile img{
+    width: 100%;
+    aspect-ratio: 2;
+    object-fit: cover;
+}

@@ -1,38 +1,39 @@
 import axios from "axios";
 import { api } from "../urlConfig";
 import store from "../store";
-import { authConstants } from "../actions/constants";
+import { authConstants, cartConstants } from "../actions/constants";
+import { session } from "./session";
 
-const token = window.localStorage.getItem("token");
+const axiosIntance = axios.create({ baseURL: api });
 
-const axiosIntance = axios.create({
-  baseURL: api,
-  headers: {
-    Authorization: token ? `Bearer ${token}` : "",
-  },
-});
+// In the demo build requests are answered inside the browser. A normal build drops this code.
+if (import.meta.env.VITE_DEMO === "true") {
+  axiosIntance.defaults.adapter = async (config) =>
+    (await import("../../../shared/demo/mockApi.js")).default(config);
+}
 
 axiosIntance.interceptors.request.use((req) => {
-  const { auth } = store.getState();
-  if (auth.token) {
-    req.headers.Authorization = `Bearer ${auth.token}`;
+  const token = session.token();
+  if (token) {
+    req.headers.Authorization = `Bearer ${token}`;
   }
   return req;
 });
 
 axiosIntance.interceptors.response.use(
-  (res) => {
-    return res;
-  },
+  (res) => res,
   (error) => {
-    console.log(error.response);
-    const status = error.response ? error.response.status : 500;
-    if (status && status === 500) {
-      localStorage.clear();
+    // an expired or invalid token signs the user out
+    if (error.response?.status === 401 && session.token()) {
+      session.clear();
       store.dispatch({ type: authConstants.LOGOUT_SUCCESS });
+      store.dispatch({ type: cartConstants.RESET_CART });
     }
     return Promise.reject(error);
   }
 );
+
+export const errorMessage = (error) =>
+  error.response?.data?.error || error.response?.data?.message || "Could not reach the server";
 
 export default axiosIntance;

@@ -4,9 +4,36 @@
 body{
     background: #f1f3f6;
 }
+a{
+    text-decoration: none;
+}
+/* room for the fixed footer */
+.App{
+    padding-bottom: 70px;
+}
 .flexRow{
     display: flex;
 }
 .sb{
     justify-content: space-between;
+}
+.emptyState{
+    padding: 40px 20px;
+    text-align: center;
+    color: #555;
+}
+.formError{
+    color: #c62828;
+    font-size: 13px;
+    margin: 8px 0;
+}
+.formMessage{
+    color: #2e7d32;
+    font-size: 13px;
+    margin: 8px 0;
+}
+.pageWidth{
+    max-width: 1160px;
+    margin: 10px auto;
+    padding: 0 10px;
 }

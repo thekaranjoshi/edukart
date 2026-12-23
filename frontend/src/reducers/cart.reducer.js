@@ -4,7 +4,7 @@ const initState = {
     cartItems: {
         // 123: {
         //     _id: 123,
-        //     name: 'Samsung mobile',
+        //     name: 'Desk lamp',
         //     img: 'some.jpg',
         //     price: 200,
         //     qty: 1,
@@ -17,29 +17,14 @@ const initState = {
 export default (state = initState, action) => {
     switch(action.type){
         case cartConstants.ADD_TO_CART_REQUEST:
-            state = {
-                ...state,
-                updatingCart: true
-            }
-            break;
+            return { ...state, updatingCart: true };
         case cartConstants.ADD_TO_CART_SUCCESS:
-            state = {
-                ...state,
-                cartItems: action.payload.cartItems,
-                updatingCart: false
-            }
-            break;
+            return { ...state, cartItems: action.payload.cartItems, updatingCart: false };
         case cartConstants.ADD_TO_CART_FAILURE:
-            state = {
-                ...state,
-                updatingCart: false,
-                error: action.payload.error
-            }
-            break;
+            return { ...state, updatingCart: false, error: action.payload.error };
         case cartConstants.RESET_CART:
-            state = {
-                ...initState
-            }
+            return { ...initState };
+        default:
+            return state;
     }
-    return state;
 }

@@ -7,7 +7,6 @@ const initState = {
     lastName: "",
     fullName: "",
     email: "",
-    picture: "",
     username: "",
   },
   authenticate: false,
@@ -18,68 +17,32 @@ const initState = {
 };
 
 export default (state = initState, action) => {
-  console.log(action);
-
   switch (action.type) {
     case authConstants.LOGIN_REQUEST:
-      state = {
-        ...state,
-        authenticating: true,
-      };
-      break;
+      return { ...state, authenticating: true, error: null, message: "" };
     case authConstants.LOGIN_SUCCESS:
-      state = {
+      return {
         ...state,
         user: action.payload.user,
         token: action.payload.token,
         authenticate: true,
         authenticating: false,
+        error: null,
+        message: "",
       };
-      break;
-      case authConstants.fbLOGIN_REQUEST:
-        state = {
-          ...state,
-          authenticating: true,
-        };
-        break;
-      case authConstants.fbLOGIN_SUCCESS:
-        state = {
-          ...state,
-          user: action.payload.user,
-          token: action.payload.accessToken,
-          authenticate: true,
-          authenticating: false,
-        };
-        break;
+    case authConstants.LOGIN_FAILURE:
+      return { ...state, authenticating: false, error: action.payload.error };
     case authConstants.LOGOUT_REQUEST:
-      state = {
-        ...state,
-        loading: true,
-      };
-      break;
+      return { ...state, loading: true };
     case authConstants.LOGOUT_SUCCESS:
-      state = {
-        ...initState,
-      };
-      break;
-    case authConstants.LOGOUT_FAILURE:
-      state = {
-        ...state,
-        error: action.payload.error,
-        loading: false,
-      };
-      break;
+      return { ...initState };
     case authConstants.SIGNUP_REQUEST:
-      break;
+      return { ...state, error: null, message: "" };
     case authConstants.SIGNUP_SUCCESS:
-      break;
+      return { ...state, message: "Account created. You can log in now." };
     case authConstants.SIGNUP_FAILURE:
-      state = {
-        ...state,
-        error: action.payload.error,
-      };
-      break;
+      return { ...state, error: action.payload.error };
+    default:
+      return state;
   }
-
-  return state;
 };

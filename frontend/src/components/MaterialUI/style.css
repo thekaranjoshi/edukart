@@ -5,69 +5,87 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: #000;
     background-color: rgba(0,0,0,.6);
-    z-index: 12;
+    z-index: 1040;
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 12px;
+}
+.modalBox{
+    position: relative;
+    max-width: 100%;
 }
 .modalContainer{
-    min-width: 400px;
-    max-width: 90%;
     min-height: 200px;
     max-height: 90vh;
     background: #fff;
     border-radius: 4px;
     margin: 0 auto;
     overflow-x: hidden;
+    overflow-y: auto;
 }
 .modalClose{
     position: absolute;
+    right: 8px;
+    top: 6px;
+    z-index: 2;
+    font-size: 18px;
+    border: 0;
+    background: rgba(0,0,0,.35);
     color: #fff;
-    right: 15px;
-    font-size: 20px;
+    width: 28px;
+    height: 28px;
+    border-radius: 14px;
+    line-height: 28px;
+    padding: 0;
+    cursor: pointer;
 }
 
 /* Material Input */
 .materialInput{
     width: 100%;
-    min-width: 300px;
-    height: 30px;
+    min-height: 30px;
     border-bottom: 2px solid #2874f0;
     position: relative;
-    /* background-color: red; */
     margin-top: 25px;
-  }
-  .materialInput input{
+}
+.materialInput input{
     width: 100%;
     flex: 1;
+    min-width: 0;
     outline: none;
     border: none;
     z-index: 1;
     background: transparent;
     line-height: 30px;
-  }
-  .materialInput .label{
+}
+.materialInput .label{
     position: absolute;
+    top: 0;
     line-height: 30px;
     color: grey;
     z-index: 0;
     font-size: 12px;
     letter-spacing: 1px;
     transition: all 0.1s ease-in-out;
-  }
-  .materialInput .label.focus{
-    top: -20px !important;
-  }
+}
+.materialInput .label.focus{
+    top: -20px;
+}
+.requiredHint{
+    position: absolute;
+    font-size: 10px;
+    color: red;
+    font-weight: 500;
+}
 
-  /* Material Button */
+/* Material Button */
 .materialButton{
     width: 100%;
     display: inline-block;
     padding: 15px;
     font-size: 15px;
-    outline: none;
     background-color: #fb641b;
     color: #ffffff;
     box-shadow: 0 1px 2px 0 rgba(0,0,0,.2);
@@ -77,6 +95,18 @@
 }
 .materialButton:hover{
     box-shadow: 0 4px 6px 0 rgba(0,0,0,.12);
+}
+.materialButton:disabled{
+    opacity: .6;
+    cursor: default;
+}
+.linkButton{
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: #2874f0;
+    font-weight: 500;
+    cursor: pointer;
 }
 
 /* Material dropdown */
@@ -91,23 +121,34 @@
     font-weight: 500;
     display: flex;
     justify-content: space-between;
-  }
-.dropdown{
-  right: 50%;
-  position: absolute;
-  width: 240px;
-  background: #fff;
-  transform: translateX(50%);
-  box-shadow: 0 4px 16px 0 rgba(0,0,0,.2);
-  border-radius: 2px;
-  z-index: 1;
-  margin-top: 12px;
-  display: none;
 }
-.headerDropdownContainer:hover .dropdown{
+.headerDropdownContainer .dropdown{
+    right: 50%;
+    position: absolute;
+    width: 240px;
+    background: #fff;
+    transform: translateX(50%);
+    box-shadow: 0 4px 16px 0 rgba(0,0,0,.2);
+    border-radius: 2px;
+    z-index: 1030;
+    padding-top: 0;
+    top: calc(100% + 10px);
+    display: none;
+}
+/* keeps the menu open while the pointer crosses the gap */
+.headerDropdownContainer .dropdown::before{
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -14px;
+    height: 14px;
+}
+.headerDropdownContainer:hover .dropdown,
+.headerDropdownContainer:focus-within .dropdown{
     display: block;
-  }
-  .upArrow{
+}
+.upArrow{
     width: 0;
     height: 0;
     position: absolute;
@@ -117,30 +158,53 @@
     top: -10px;
     left: 50%;
     transform: translateX(-50%);
-  }
-  .headerDropdownMenu{
+}
+.headerDropdownMenu{
     margin: 0;
     padding: 0;
-  }
-  .headerDropdownMenu li{
+}
+.headerDropdownMenu li{
     list-style: none;
-  }
-  .headerDropdownMenu li a{
+}
+.headerDropdownMenu li a,
+.headerDropdownMenu li button{
     display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: 0;
     padding: 15px 20px;
     box-sizing: border-box;
     font-size: 14px;
     border-bottom: 1px solid #eee;
     color: #212121;
     text-decoration: none;
-  }
-  .headerDropdownMenu li a:hover{
+}
+.headerDropdownMenu li a:hover,
+.headerDropdownMenu li button:hover{
     background-color: #f0f0f0;
     cursor: pointer;
-  }
+}
 
-  .anchorButton{
+.anchorButton{
     background: transparent;
     border: none;
     letter-spacing: 1px;
-  }
+    cursor: pointer;
+}
+
+@media (max-width: 900px) {
+    /* menus sit under the right edge of the screen instead of being centred */
+    .headerDropdownContainer{
+        position: static;
+    }
+    .headerDropdownContainer .dropdown{
+        right: 8px;
+        transform: none;
+        top: auto;
+        margin-top: 10px;
+    }
+    .upArrow{
+        display: none;
+    }
+}
