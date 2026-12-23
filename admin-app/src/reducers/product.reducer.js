@@ -7,12 +7,8 @@ const initialState = {
 export default (state = initialState, action) => {
     switch(action.type){
         case productConstants.GET_ALL_PRODUCTS_SUCCESS:
-            state = {
-                ...state,
-                products: action.payload.products
-            }
-            break;
+            return { ...state, products: action.payload.products };
+        default:
+            return state;
     }
-
-    return state;
 }

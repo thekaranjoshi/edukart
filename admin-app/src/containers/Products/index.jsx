@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import Layout from "../../components/Layout";
-import { Container, Row, Col, Table } from "react-bootstrap";
+import { Container, Row, Col, Table, Alert } from "react-bootstrap";
 import Input from "../../components/UI/Input";
 import Modal from "../../components/UI/Modal";
 import { useSelector, useDispatch } from "react-redux";
 import { addProduct, deleteProductById } from "../../actions";
-import { generatePublicUrl } from '../../urlConfig';
+import linearCategories from "../../helpers/linearCategories";
 import "./style.css";
 
 /**
@@ -13,7 +13,7 @@ import "./style.css";
  * @function Products
  **/
 
-const Products = (props) => {
+const Products = () => {
   const [name, setName] = useState("");
   const [quantity, setQuantity] = useState("");
   const [price, setPrice] = useState("");
@@ -21,17 +21,13 @@ const Products = (props) => {
   const [categoryId, setCategoryId] = useState("");
   const [productPictures, setProductPictures] = useState([]);
   const [show, setShow] = useState(false);
-  const [productDetailModal, setProductDetailModal] = useState(false);
+  const [error, setError] = useState("");
   const [productDetails, setProductDetails] = useState(null);
   const category = useSelector((state) => state.category);
   const product = useSelector((state) => state.product);
   const dispatch = useDispatch();
 
-  const handleClose = () => {
-    setShow(false);
-  };
-
-  const submitProductForm = () => {
+  const submitProductForm = async () => {
     const form = new FormData();
     form.append("name", name);
     form.append("quantity", quantity);
@@ -43,35 +39,34 @@ const Products = (props) => {
       form.append("productPicture", pic);
     }
 
-    dispatch(addProduct(form)).then(() => 
-    setName(''),
-    setQuantity(''),
-    setPrice(''),
-    setDescription(''),
-    setCategoryId(''),
-    setProductPictures([]),
-    setShow(false));
-  };
-  const handleShow = () => setShow(true);
-
-  const createCategoryList = (categories, options = []) => {
-    for (let category of categories) {
-      options.push({ value: category._id, name: category.name });
-      if (category.children.length > 0) {
-        createCategoryList(category.children, options);
-      }
+    const problem = await dispatch(addProduct(form));
+    if (problem) {
+      setError(problem);
+      return;
     }
+    setName("");
+    setQuantity("");
+    setPrice("");
+    setDescription("");
+    setCategoryId("");
+    setProductPictures([]);
+    setShow(false);
+  };
 
-    return options;
+  const handleShow = () => {
+    setError("");
+    setShow(true);
   };
 
   const handleProductPictures = (e) => {
-    setProductPictures([...productPictures, e.target.files[0]]);
+    const file = e.target.files[0];
+    if (file) setProductPictures((pictures) => [...pictures, file]);
+    e.target.value = "";
   };
 
   const renderProducts = () => {
     return (
-      <Table style={{ fontSize: 12 }} responsive="sm">
+      <Table style={{ fontSize: 12 }} responsive>
         <thead>
           <tr>
             <th>S.No.</th>
@@ -83,32 +78,30 @@ const Products = (props) => {
           </tr>
         </thead>
         <tbody>
-          {product.products.length > 0
-            ? product.products.map((product,i) => (
-                <tr key={product._id}>
-                  <td>{i+1}.</td>
-                  <td>{product.name}</td>
-                  <td>{product.price}</td>
-                  <td>{product.quantity}</td>
-                  <td>{product.category.name}</td>
-                  <td>
-                    <button onClick={() => showProductDetailsModal(product)}>
-                      info
-                    </button>
-                    <button
-                      onClick={() => {
-                        const payload = {
-                          productId: product._id,
-                        };
-                        dispatch(deleteProductById(payload));
-                      }}
-                    >
-                      del
-                    </button>
-                  </td>
-                </tr>
-              ))
-            : null}
+          {product.products.map((item, i) => (
+            <tr key={item._id}>
+              <td>{i + 1}.</td>
+              <td>{item.name}</td>
+              <td>{item.price}</td>
+              <td>{item.quantity}</td>
+              <td>{item.category?.name || "-"}</td>
+              <td className="rowActions">
+                <button type="button" onClick={() => setProductDetails(item)}>
+                  info
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (window.confirm(`Delete "${item.name}"?`)) {
+                      dispatch(deleteProductById({ productId: item._id }));
+                    }
+                  }}
+                >
+                  del
+                </button>
+              </td>
+            </tr>
+          ))}
         </tbody>
       </Table>
     );
@@ -116,69 +109,30 @@ const Products = (props) => {
 
   const renderAddProductModal = () => {
     return (
-      <Modal
-        show={show}
-        handleClose={handleClose}
-        modalTitle={"Add New Product"}
-        onSubmit={submitProductForm}
-      >
+      <Modal show={show} handleClose={() => setShow(false)} modalTitle={"Add New Product"} onSubmit={submitProductForm}>
+        {error && <Alert variant="danger">{error}</Alert>}
+        <Input label="Name" value={name} placeholder={`Product Name`} onChange={(e) => setName(e.target.value)} />
+        <Input label="Quantity" type="number" min="0" value={quantity} placeholder={`Quantity`} onChange={(e) => setQuantity(e.target.value)} />
+        <Input label="Price" type="number" min="0" value={price} placeholder={`Price`} onChange={(e) => setPrice(e.target.value)} />
+        <Input label="Description" value={description} placeholder={`Description`} onChange={(e) => setDescription(e.target.value)} />
         <Input
-          label="Name"
-          value={name}
-          placeholder={`Product Name`}
-          onChange={(e) => setName(e.target.value)}
-        />
-        <Input
-          label="Quantity"
-          value={quantity}
-          placeholder={`Quantity`}
-          onChange={(e) => setQuantity(e.target.value)}
-        />
-        <Input
-          label="Price"
-          value={price}
-          placeholder={`Price`}
-          onChange={(e) => setPrice(e.target.value)}
-        />
-        <Input
-          label="Description"
-          value={description}
-          placeholder={`Description`}
-          onChange={(e) => setDescription(e.target.value)}
-        />
-        <select
-          className="form-control"
+          type="select"
           value={categoryId}
+          placeholder="select category"
+          options={linearCategories(category.categories)}
           onChange={(e) => setCategoryId(e.target.value)}
-        >
-          <option>select category</option>
-          {createCategoryList(category.categories).map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.name}
-            </option>
-          ))}
-        </select>
-        {productPictures.length > 0
-          ? productPictures.map((pic, index) => (
-              <div key={index}>{pic.name}</div>
-            ))
-          : null}
+        />
+        {productPictures.map((pic, index) => (
+          <div key={index}>{pic.name}</div>
+        ))}
         <input
           type="file"
-          name="productPicture"
+          aria-label="Product picture"
+          accept="image/png,image/jpeg,image/gif,image/webp"
           onChange={handleProductPictures}
         />
       </Modal>
     );
-  };
-
-  const handleCloseProductDetailsModal = () => {
-    setProductDetailModal(false);
-  };
-
-  const showProductDetailsModal = (product) => {
-    setProductDetails(product);
-    setProductDetailModal(true);
   };
 
   const renderProductDetailsModal = () => {
@@ -187,12 +141,7 @@ const Products = (props) => {
     }
 
     return (
-      <Modal
-        show={productDetailModal}
-        handleClose={handleCloseProductDetailsModal}
-        modalTitle={"Product Details"}
-        size="lg"
-      >
+      <Modal show handleClose={() => setProductDetails(null)} modalTitle={"Product Details"} size="lg">
         <Row>
           <Col md="6">
             <label className="key">Name</label>
@@ -210,7 +159,7 @@ const Products = (props) => {
           </Col>
           <Col md="6">
             <label className="key">Category</label>
-            <p className="value">{productDetails.category.name}</p>
+            <p className="value">{productDetails.category?.name || "-"}</p>
           </Col>
         </Row>
         <Row>
@@ -222,18 +171,19 @@ const Products = (props) => {
         <Row>
           <Col>
             <label className="key">Product Pictures</label>
-            <div style={{ display: "flex" }}>
-              {productDetails.productPictures.map(picture => 
-                <div className="productImgContainer">
-                  <img src={`${picture.img}`} />
-                </div>  
-              )}
+            <div style={{ display: "flex", flexWrap: "wrap" }}>
+              {productDetails.productPictures.map((picture, index) => (
+                <div className="productImgContainer" key={index}>
+                  <img src={picture.img} alt="" />
+                </div>
+              ))}
             </div>
           </Col>
         </Row>
       </Modal>
     );
   };
+
   return (
     <Layout sidebar>
       <Container>
@@ -241,7 +191,7 @@ const Products = (props) => {
           <Col md={12}>
             <div style={{ display: "flex", justifyContent: "space-between" }}>
               <h3>Products</h3>
-              <button onClick={handleShow}>Add</button>
+              <button type="button" className="btn btn-dark btn-sm align-self-center" onClick={handleShow}>Add</button>
             </div>
           </Col>
         </Row>

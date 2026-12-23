@@ -36,21 +36,18 @@ const AddCategoryModal = (props) => {
                     />
                 </Col>
                 <Col>
-                    <select
-                        className="form-control form-control-sm"
+                    <Input
+                        type="select"
                         value={parentCategoryId}
-                        onChange={(e) => setParentCategoryId(e.target.value)}>
-                        <option>select category</option>
-                        {
-                            categoryList.map(option =>
-                                <option key={option.value} value={option.value}>{option.name}</option>)
-                        }
-                    </select>
+                        placeholder="select parent"
+                        options={categoryList}
+                        onChange={(e) => setParentCategoryId(e.target.value)}
+                    />
                 </Col>
             </Row>
             <Row>
                 <Col>
-                    <input type="file" name="categoryImage" onChange={handleCategoryImage} />
+                    <input type="file" aria-label="Category image" accept="image/png,image/jpeg,image/gif,image/webp" onChange={handleCategoryImage} />
                 </Col>
             </Row>
 

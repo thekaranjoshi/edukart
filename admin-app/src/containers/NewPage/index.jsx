@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Modal from '../../components/UI/Modal';
 import Layout from '../../components/Layout';
 import Input from '../../components/UI/Input';
-import { Container, Row, Col } from 'react-bootstrap';
+import { Container, Row, Col, Button, Alert } from 'react-bootstrap';
 import linearCategories from '../../helpers/linearCategories';
 import { useSelector, useDispatch } from 'react-redux';
 import { createPage } from '../../actions';
@@ -12,77 +12,50 @@ import { createPage } from '../../actions';
 * @function NewPage
 **/
 
-const NewPage = (props) => {
+const NewPage = () => {
 
     const [createModal, setCreateModal] = useState(false);
     const [title, setTitle] = useState('');
     const category = useSelector(state => state.category);
-    const [categories, setCategories] = useState([]);
     const [categoryId, setCategoryId] = useState('');
     const [desc, setDesc] = useState('');
-    const [type, setType] = useState('');
     const [banners, setBanners] = useState([]);
     const [products, setProducts] = useState([]);
+    const [saved, setSaved] = useState(false);
     const dispatch = useDispatch();
     const page = useSelector(state => state.page);
 
+    // only categories of type "page" show a page in the shop
+    const categories = linearCategories(category.categories).filter((c) => c.type === 'page');
 
-    useEffect(() => {
-        setCategories(linearCategories(category.categories));
-    }, [category]);
+    const openModal = () => {
+        setSaved(false);
+        setCreateModal(true);
+    }
 
-    useEffect(() => {
-        console.log(page);
-        if(!page.loading){
+    const addFile = (setter) => (e) => {
+        const file = e.target.files[0];
+        if (file) setter((files) => [...files, file]);
+        e.target.value = '';
+    }
+
+    const submitPageForm = async () => {
+        const form = new FormData();
+        form.append('title', title);
+        form.append('description', desc);
+        form.append('category', categoryId);
+        banners.forEach((banner) => form.append('banners', banner));
+        products.forEach((product) => form.append('products', product));
+
+        if (await dispatch(createPage(form))) {
             setCreateModal(false);
+            setSaved(true);
             setTitle('');
             setCategoryId('');
             setDesc('');
             setProducts([]);
             setBanners([]);
         }
-    }, [page]);
-
-    const onCategoryChange = (e) => {
-        const category = categories.find(category => category.value == e.target.value);
-        setCategoryId(e.target.value);
-        setType(category.type);
-    }
-
-    const handleBannerImages = (e) => {
-        console.log(e);
-        setBanners([...banners, e.target.files[0]]);
-    }
-
-    const handleProductImages = (e) => {
-        console.log(e);
-        setProducts([...products, e.target.files[0]]);
-    }
-
-    const submitPageForm = (e) => {
-        //e.target.preventDefault();
-
-        if(title === ""){
-            alert('Title is required');
-            setCreateModal(false);
-            return;
-        }
-
-        const form = new FormData();
-        form.append('title', title);
-        form.append('description', desc);
-        form.append('category', categoryId);
-        form.append('type', type);
-        banners.forEach((banner, index) => {
-            form.append('banners', banner);
-        });
-        products.forEach((product, index) => {
-            form.append('products', product);
-        });
-
-        dispatch(createPage(form));
-
-        
     }
 
     const renderCreatePageModal = () => {
@@ -94,24 +67,13 @@ const NewPage = (props) => {
                 onSubmit={submitPageForm}
             >
                 <Container>
+                    {page.error && <Alert variant="danger">{page.error}</Alert>}
                     <Row>
                         <Col>
-                            {/* <select
-                                className="form-control"
-                                value={categoryId}
-                                onChange={onCategoryChange}
-                            >
-                                <option value="">select category</option>
-                                {
-                                    categories.map(cat =>
-                                        <option key={cat._id} value={cat._id}>{cat.name}</option>
-                                    )
-                                }
-                            </select> */}
-                            <Input 
+                            <Input
                                 type="select"
                                 value={categoryId}
-                                onChange={onCategoryChange}
+                                onChange={(e) => setCategoryId(e.target.value)}
                                 options={categories}
                                 placeholder={'Select Category'}
                             />
@@ -124,7 +86,6 @@ const NewPage = (props) => {
                                 value={title}
                                 onChange={(e) => setTitle(e.target.value)}
                                 placeholder={'Page Title'}
-                                className=""
                             />
                         </Col>
                     </Row>
@@ -135,54 +96,24 @@ const NewPage = (props) => {
                                 value={desc}
                                 onChange={(e) => setDesc(e.target.value)}
                                 placeholder={'Page Desc'}
-                                className=""
                             />
                         </Col>
                     </Row>
 
-                    {
-                            banners.length > 0 ? 
-                            banners.map((banner, index) => 
-                                <Row key={index}>
-                                    <Col>{banner.name}</Col>
-                                </Row>
-                            ) : null
-                    }
+                    {banners.map((banner, index) => <Row key={index}><Col>{banner.name}</Col></Row>)}
                     <Row>
                         <Col>
-                            <Input
-                                className="form-control" 
-                                type="file" 
-                                name="banners"
-                                onChange={handleBannerImages}
-                            />
+                            <Input label="Banner image" type="file" accept="image/png,image/jpeg,image/gif,image/webp" onChange={addFile(setBanners)} />
                         </Col>
                     </Row>
 
-                    {
-                            products.length > 0 ? 
-                            products.map((product, index) => 
-                                <Row key={index}>
-                                    <Col>{product.name}</Col>
-                                </Row>
-                            ) : null
-                        }
+                    {products.map((product, index) => <Row key={index}><Col>{product.name}</Col></Row>)}
                     <Row>
                         <Col>
-                            <Input 
-                                className="form-control"
-                                type="file" 
-                                name="products"
-                                onChange={handleProductImages}
-                            />
+                            <Input label="Tile image" type="file" accept="image/png,image/jpeg,image/gif,image/webp" onChange={addFile(setProducts)} />
                         </Col>
                     </Row>
-
-                    
-
                 </Container>
-
-
             </Modal>
         );
     }
@@ -190,16 +121,16 @@ const NewPage = (props) => {
 
     return (
         <Layout sidebar>
+            <h3>Page</h3>
+            <p>Create or replace the banner page of a category whose type is "Page".</p>
+            {saved && <Alert variant="success">Page saved.</Alert>}
             {
-                page.loading ? 
+                page.loading ?
                 <p>Creating Page...please wait</p>
                 :
-                <>
-                    {renderCreatePageModal()}
-                    <button onClick={() => setCreateModal(true)}>Create Page</button>
-                </>
+                <Button variant="dark" size="sm" onClick={openModal}>Create Page</Button>
             }
-            
+            {renderCreatePageModal()}
         </Layout>
     )
 

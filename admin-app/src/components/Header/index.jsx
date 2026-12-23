@@ -1,8 +1,9 @@
 import React from "react";
-import { Navbar, Nav, NavDropdown, Container } from "react-bootstrap";
-import { NavLink, Link } from "react-router-dom";
+import { Navbar, Nav, Container } from "react-bootstrap";
+import { Link } from "react-router";
 import { useSelector, useDispatch } from "react-redux";
 import { signout } from "../../actions";
+import { shopUrl } from "../../urlConfig";
 import "./index.css"
 
 /**
@@ -10,7 +11,7 @@ import "./index.css"
  * @function Header
  **/
 
-const Header = (props) => {
+const Header = () => {
   const auth = useSelector((state) => state.auth);
   const dispatch = useDispatch();
 
@@ -21,62 +22,26 @@ const Header = (props) => {
   const renderLoggedInLinks = () => {
     return (
       <Nav>
-        <li className="nav-item">
-          <span className="nav-link" onClick={logout}>
-            Signout
-          </span>
-        </li>
-        <li className="nav-item">
-          <div className="navbar-brand">{auth.user.fullName}</div>
-        </li>
-      </Nav>
-    );
-  };
-
-  const renderNonLoggedInLinks = () => {
-    return (
-      <Nav>
-        {/* <Nav.Link href="#deets">Signin</Nav.Link> */}
-        <li className="nav-item">
-          <NavLink to="signin" className="nav-link">
-            Signin
-          </NavLink>
-        </li>
-        <li className="nav-item">
-          <NavLink to="signup" className="nav-link">
-            Signup
-          </NavLink>
-        </li>
+        <button type="button" className="nav-link signout" onClick={logout}>
+          Signout
+        </button>
+        <div className="navbar-brand">{auth.user.fullName}</div>
       </Nav>
     );
   };
 
   return (
-    <Navbar
-      collapseOnSelect
-      fixed="top"
-      expand="lg"
-      bg="dark"
-      variant="dark"
-      style={{ zIndex: 1 }}
-    >
+    <Navbar collapseOnSelect fixed="top" expand="lg" bg="dark" data-bs-theme="dark" style={{ zIndex: 1030 }}>
       <Container fluid>
-        {/* <Navbar.Brand href="#home">Admin Dashboard</Navbar.Brand> */}
         <Link to="/" className="navbar-brand">
           Admin Dashboard
         </Link>
         <Navbar.Toggle aria-controls="responsive-navbar-nav" />
         <Navbar.Collapse id="responsive-navbar-nav">
-          <Nav className="mr-auto">
-            {/* <NavDropdown title="Dropdown" id="collasible-nav-dropdown">
-                            <NavDropdown.Item href="#action/3.1">Action</NavDropdown.Item>
-                            <NavDropdown.Item href="#action/3.2">Another action</NavDropdown.Item>
-                            <NavDropdown.Item href="#action/3.3">Something</NavDropdown.Item>
-                            <NavDropdown.Divider />
-                            <NavDropdown.Item href="#action/3.4">Separated link</NavDropdown.Item>
-                            </NavDropdown> */}
+          <Nav className="me-auto">
+            <Nav.Link href={shopUrl}>Open shop</Nav.Link>
           </Nav>
-          {auth.authenticate ? renderLoggedInLinks() : renderNonLoggedInLinks()}
+          {auth.authenticate && renderLoggedInLinks()}
         </Navbar.Collapse>
       </Container>
     </Navbar>

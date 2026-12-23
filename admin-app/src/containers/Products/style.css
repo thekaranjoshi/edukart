@@ -18,3 +18,9 @@
     max-height: 100%;
     object-fit: contain;
 }
+.rowActions{
+    white-space: nowrap;
+}
+.rowActions button{
+    margin-right: 4px;
+}

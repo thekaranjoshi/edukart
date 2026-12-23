@@ -1,74 +1,40 @@
 import { authConstants } from "./constants";
-import axios from "../helpers/axios";
+import axios, { errorMessage } from "../helpers/axios";
+import { session } from "../helpers/session";
 
-export const login = (user) => {
-
-    console.log(user)
-
+export const login = (credentials) => {
     return async (dispatch) => {
-
         dispatch({ type: authConstants.LOGIN_REQUEST });
-        const res = await axios.post(`/admin/signin`, {
-            ...user
-        });
-
-        if(res.status === 200){
+        try {
+            const res = await axios.post(`/admin/signin`, credentials);
             const { token, user } = res.data;
-            localStorage.setItem('token', token);
-            localStorage.setItem('user', JSON.stringify(user));
-            dispatch({
-                type: authConstants.LOGIN_SUCCESS,
-                payload: {
-                    token, user
-                }
-            });
-        }else{
-            if(res.status === 400){
-                dispatch({
-                    type: authConstants.LOGIN_FAILURE,
-                    payload: { error: res.data.error }
-                });
-            }
+            session.start(token, user);
+            dispatch({ type: authConstants.LOGIN_SUCCESS, payload: { token, user } });
+        } catch (error) {
+            dispatch({ type: authConstants.LOGIN_FAILURE, payload: { error: errorMessage(error) } });
         }
     }
 }
 
 export const isUserLoggedIn = () => {
     return async dispatch => {
-        const token = localStorage.getItem('token');
-        if(token){
-            const user = JSON.parse(localStorage.getItem('user'));
-            dispatch({
-                type: authConstants.LOGIN_SUCCESS,
-                payload: {
-                    token, user
-                }
-            });
-        }else{
-            dispatch({
-                type: authConstants.LOGIN_FAILURE,
-                payload: { error: 'Failed to login' }
-            });
+        const token = session.token();
+        const user = session.user();
+        if (token && user) {
+            dispatch({ type: authConstants.LOGIN_SUCCESS, payload: { token, user } });
         }
     }
 }
 
 export const signout = () => {
     return async dispatch => {
-
         dispatch({ type: authConstants.LOGOUT_REQUEST });
-        const res = await axios.post(`/admin/signout`);
-
-        if(res.status === 200){
-            localStorage.clear();
-            dispatch({ type: authConstants.LOGOUT_SUCCESS });
-        }else{
-            dispatch({
-                type: authConstants.LOGOUT_FAILURE,
-                payload: { error: res.data.error }
-            });
+        try {
+            await axios.post(`/admin/signout`);
+        } catch (error) {
+            console.error(error);
         }
-
-        
+        session.clear();
+        dispatch({ type: authConstants.LOGOUT_SUCCESS });
     }
 }

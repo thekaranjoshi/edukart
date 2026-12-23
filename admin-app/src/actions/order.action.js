@@ -1,4 +1,4 @@
-import axios from "../helpers/axios";
+import axios, { errorMessage } from "../helpers/axios";
 import { orderConstants } from "./constants";
 
 export const getCustomerOrders = () => {
@@ -6,21 +6,15 @@ export const getCustomerOrders = () => {
     dispatch({ type: orderConstants.GET_CUSTOMER_ORDER_REQUEST });
     try {
       const res = await axios.post("/order/getCustomerOrders");
-      if (res.status === 200) {
-        const { orders } = res.data;
-        dispatch({
-          type: orderConstants.GET_CUSTOMER_ORDER_SUCCESS,
-          payload: { orders },
-        });
-      } else {
-        const { error } = res.data;
-        dispatch({
-          type: orderConstants.GET_CUSTOMER_ORDER_FAILURE,
-          payload: { error },
-        });
-      }
+      dispatch({
+        type: orderConstants.GET_CUSTOMER_ORDER_SUCCESS,
+        payload: { orders: res.data.orders },
+      });
     } catch (error) {
-      console.log(error);
+      dispatch({
+        type: orderConstants.GET_CUSTOMER_ORDER_FAILURE,
+        payload: { error: errorMessage(error) },
+      });
     }
   };
 };
@@ -29,19 +23,14 @@ export const updateOrder = (payload) => {
   return async (dispatch) => {
     dispatch({ type: orderConstants.UPDATE_CUSTOMER_ORDER_REQUEST });
     try {
-      const res = await axios.post("/order/update", payload);
-      if (res.status === 201) {
-        dispatch({ type: orderConstants.UPDATE_CUSTOMER_ORDER_SUCCESS });
-        dispatch(getCustomerOrders());
-      } else {
-        const { error } = res.data;
-        dispatch({
-          type: orderConstants.UPDATE_CUSTOMER_ORDER_FAILURE,
-          payload: { error },
-        });
-      }
+      await axios.post("/order/update", payload);
+      dispatch({ type: orderConstants.UPDATE_CUSTOMER_ORDER_SUCCESS });
+      await dispatch(getCustomerOrders());
     } catch (error) {
-      console.log(error);
+      dispatch({
+        type: orderConstants.UPDATE_CUSTOMER_ORDER_FAILURE,
+        payload: { error: errorMessage(error) },
+      });
     }
   };
 };

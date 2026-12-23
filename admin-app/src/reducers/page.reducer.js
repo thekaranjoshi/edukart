@@ -9,25 +9,12 @@ const initState = {
 export default (state = initState, action) => {
     switch (action.type) {
         case pageConstants.CREATE_PAGE_REQUEST:
-            state = {
-                ...state,
-                loading: true
-            }
-            break;
+            return { ...state, loading: true, error: null };
         case pageConstants.CREATE_PAGE_SUCCESS:
-            state = {
-                ...state,
-                loading: false
-            }
-            break;
+            return { ...state, loading: false, page: action.payload.page };
         case pageConstants.CREATE_PAGE_FAILURE:
-            state = {
-                ...state,
-                loading: false,
-                error: action.payload.error
-            }
-            break;
+            return { ...state, loading: false, error: action.payload.error };
+        default:
+            return state;
     }
-
-    return state;
 }

@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { updateOrder } from "../../actions";
 import Layout from "../../components/Layout";
 import Card from "../../components/UI/Card";
+import { Alert } from "react-bootstrap";
 
 import "./style.css";
 
@@ -11,17 +12,15 @@ import "./style.css";
  * @function Orders
  **/
 
-const Orders = (props) => {
+const Orders = () => {
   const order = useSelector((state) => state.order);
-  const [type, setType] = useState("");
+  const [types, setTypes] = useState({});
   const dispatch = useDispatch();
 
   const onOrderUpdate = (orderId) => {
-    const payload = {
-      orderId,
-      type,
-    };
-    dispatch(updateOrder(payload));
+    if (!types[orderId]) return;
+    dispatch(updateOrder({ orderId, type: types[orderId] }));
+    setTypes((current) => ({ ...current, [orderId]: "" }));
   };
 
   const formatDate = (date) => {
@@ -34,34 +33,24 @@ const Orders = (props) => {
 
   return (
     <Layout sidebar>
-      {order.orders.map((orderItem, index) => (
-        <Card
-          style={{
-            margin: "10px 0",
-          }}
-          key={index}
-          headerLeft={orderItem._id}
-        >
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              padding: "50px 50px",
-              alignItems: "center",
-            }}
-          >
+      <h3>Orders</h3>
+      {order.error && <Alert variant="danger">{order.error}</Alert>}
+      {order.orders.length === 0 && <p>No orders yet.</p>}
+      {order.orders.map((orderItem) => (
+        <Card style={{ margin: "10px 0" }} key={orderItem._id} headerLeft={orderItem.orderId}>
+          <div className="orderSummary">
             <div>
               <div className="title">Items</div>
               {orderItem.items.map((item, index) => (
                 <div className="value" key={index}>
-                  {item.productId.name}
+                  {item.productId?.name || "Removed product"} × {item.purchasedQty}
                 </div>
               ))}
             </div>
             <div>
               <span className="title">Total Price</span>
               <br />
-              <span className="value">{orderItem.totalAmount}</span>
+              <span className="value">₹{orderItem.totalAmount}</span>
             </div>
             <div>
               <span className="title">Payment Type</span> <br />
@@ -72,66 +61,41 @@ const Orders = (props) => {
               <span className="value">{orderItem.paymentStatus}</span>
             </div>
           </div>
-          <div
-            style={{
-              boxSizing: "border-box",
-              padding: "100px",
-              display: "flex",
-              alignItems: "center",
-            }}
-          >
-            <div className="orderTrack">
-              {orderItem.orderStatus.map((status) => (
-                <div
-                  className={`orderStatus ${
-                    status.isCompleted ? "active" : ""
-                  }`}
-                >
-                  <div
-                    className={`point ${status.isCompleted ? "active" : ""}`}
-                  ></div>
-                  <div className="orderInfo">
-                    <div className="status">{status.type}</div>
-                    <div className="date">{formatDate(status.date)}</div>
+          <div className="orderActions">
+            <div className="orderTrackBox">
+              <div className="orderTrack">
+                {orderItem.orderStatus.map((status) => (
+                  <div key={status.type} className={`orderStatus ${status.isCompleted ? "active" : ""}`}>
+                    <div className={`point ${status.isCompleted ? "active" : ""}`}></div>
+                    <div className="orderInfo">
+                      <div className="status">{status.type}</div>
+                      <div className="date">{formatDate(status.date)}</div>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
 
             {/* select input to apply order action */}
-            <div
-              style={{
-                padding: "0 50px",
-                boxSizing: "border-box",
-              }}
+            <select
+              className="form-select form-select-sm statusSelect"
+              aria-label="Next status"
+              value={types[orderItem._id] || ""}
+              onChange={(e) => setTypes((current) => ({ ...current, [orderItem._id]: e.target.value }))}
             >
-              <select onChange={(e) => setType(e.target.value)}>
-                <option value={""}>select status</option>
-                {orderItem.orderStatus.map((status) => {
-                  return (
-                    <>
-                      {!status.isCompleted ? (
-                        <option key={status.type} value={status.type}>
-                          {status.type}
-                        </option>
-                      ) : null}
-                    </>
-                  );
-                })}
-              </select>
-            </div>
+              <option value={""}>select status</option>
+              {orderItem.orderStatus
+                .filter((status) => !status.isCompleted)
+                .map((status) => (
+                  <option key={status.type} value={status.type}>
+                    {status.type}
+                  </option>
+                ))}
+            </select>
             {/* button to confirm action */}
-
-            <div
-              style={{
-                padding: "0 50px",
-                boxSizing: "border-box",
-              }}
-            >
-              <button onClick={() => onOrderUpdate(orderItem._id)}>
-                confirm
-              </button>
-            </div>
+            <button type="button" className="btn btn-dark btn-sm" onClick={() => onOrderUpdate(orderItem._id)}>
+              confirm
+            </button>
           </div>
         </Card>
       ))}

@@ -1,28 +1,21 @@
-import axios from "../helpers/axios";
+import axios, { errorMessage } from "../helpers/axios";
 import { categoryConstansts } from "./constants";
 
 const getAllCategory = () => {
     return async dispatch => {
-
         dispatch({ type: categoryConstansts.GET_ALL_CATEGORIES_REQUEST });
-        const res = await axios.get(`category/getcategory`);
-        console.log(res);
-        if (res.status === 200) {
-
-            const { categoryList } = res.data;
-
+        try {
+            const res = await axios.get(`category/getcategory`);
             dispatch({
                 type: categoryConstansts.GET_ALL_CATEGORIES_SUCCESS,
-                payload: { categories: categoryList }
+                payload: { categories: res.data.categoryList }
             });
-        } else {
+        } catch (error) {
             dispatch({
                 type: categoryConstansts.GET_ALL_CATEGORIES_FAILURE,
-                payload: { error: res.data.error }
+                payload: { error: errorMessage(error) }
             });
         }
-
-
     }
 }
 
@@ -31,59 +24,48 @@ export const addCategory = (form) => {
         dispatch({ type: categoryConstansts.ADD_NEW_CATEGORY_REQUEST });
         try {
             const res = await axios.post(`/category/create`, form);
-            if (res.status === 201) {
-                dispatch({
-                    type: categoryConstansts.ADD_NEW_CATEGORY_SUCCESS,
-                    payload: { category: res.data.category }
-                });
-            } else {
-                dispatch({
-                    type: categoryConstansts.ADD_NEW_CATEGORY_FAILURE,
-                    payload: res.data.error
-                });
-            }
-        } catch (error) {   
-            console.log(error.response);
+            dispatch({
+                type: categoryConstansts.ADD_NEW_CATEGORY_SUCCESS,
+                payload: { category: res.data.category }
+            });
+        } catch (error) {
+            dispatch({
+                type: categoryConstansts.ADD_NEW_CATEGORY_FAILURE,
+                payload: { error: errorMessage(error) }
+            });
         }
-
     }
 }
 
 export const updateCategories = (form) => {
     return async dispatch => {
         dispatch({ type: categoryConstansts.UPDATE_CATEGORIES_REQUEST });
-        const res = await axios.post(`/category/update`, form);
-        if (res.status === 201) {
+        try {
+            await axios.post(`/category/update`, form);
             dispatch({ type: categoryConstansts.UPDATE_CATEGORIES_SUCCESS });
-            dispatch(getAllCategory());
-        } else {
-            const { error } = res.data;
+        } catch (error) {
             dispatch({
                 type: categoryConstansts.UPDATE_CATEGORIES_FAILURE,
-                payload: { error }
+                payload: { error: errorMessage(error) }
             });
         }
+        await dispatch(getAllCategory());
     }
 }
 
 export const deleteCategories = (ids) => {
     return async dispatch => {
         dispatch({ type: categoryConstansts.DELETE_CATEGORIES_REQUEST });
-        const res = await axios.post(`/category/delete`, {
-            payload: {
-                ids
-            }
-        });
-        if (res.status == 201) {
-            dispatch(getAllCategory());
+        try {
+            await axios.post(`/category/delete`, { payload: { ids } });
             dispatch({ type: categoryConstansts.DELETE_CATEGORIES_SUCCESS });
-        } else {
-            const { error } = res.data;
+        } catch (error) {
             dispatch({
                 type: categoryConstansts.DELETE_CATEGORIES_FAILURE,
-                payload: { error }
+                payload: { error: errorMessage(error) }
             });
         }
+        await dispatch(getAllCategory());
     }
 }
 

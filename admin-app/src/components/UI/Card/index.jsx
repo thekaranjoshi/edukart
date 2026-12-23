@@ -6,17 +6,17 @@ import "./style.css";
  * @function Card
  **/
 
-const Card = (props) => {
+const Card = ({ headerLeft, headerRight, children, ...props }) => {
   return (
     <div className="card" {...props}>
-      {(props.headerLeft || props.headerRight) && (
+      {(headerLeft || headerRight) && (
         <div className="cardHeader">
-          {props.headerLeft && <div>{props.headerLeft}</div>}
-          {props.headerRight && props.headerRight}
+          {headerLeft && <div>{headerLeft}</div>}
+          {headerRight && headerRight}
         </div>
       )}
 
-      {props.children}
+      {children}
     </div>
   );
 };

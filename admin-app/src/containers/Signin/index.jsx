@@ -1,50 +1,51 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Layout from '../../components/Layout';
-import { Container, Form, Row, Col, Button } from 'react-bootstrap';
+import { Container, Form, Row, Col, Button, Alert } from 'react-bootstrap';
 import Input from '../../components/UI/Input';
 import { login } from '../../actions';
 import { useDispatch, useSelector } from 'react-redux';
-import { Redirect } from 'react-router-dom';
+import { Navigate } from 'react-router';
+import { isDemo } from '../../urlConfig';
+import { DEMO_ACCOUNTS } from '../../../../shared/demo/accounts.js';
 
 /**
 * @author
 * @function Signin
 **/
 
-const Signin = (props) => {
+const Signin = () => {
 
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-    const [error, setError] = useState('');
     const auth = useSelector(state => state.auth);
 
     const dispatch = useDispatch();
 
-    
-
-
     const userLogin = (e) => {
-
         e.preventDefault();
-
-        const user = {
-            email, password
-        }
-
-        dispatch(login(user));
+        dispatch(login({ email, password }));
     }
 
     if(auth.authenticate){
-        return <Redirect to={`/`} />
+        return <Navigate to={`/`} replace />
     }
 
     return (
         <Layout>
             <Container>
-                <Row style={{ marginTop: '100px' }}>
+                <Row style={{ marginTop: '40px' }}>
                     <Col md={{span: 6, offset: 3}}>
+                        {isDemo && (
+                            <Alert variant="info">
+                                Demo admin: <b>{DEMO_ACCOUNTS.admin.email}</b> / <b>{DEMO_ACCOUNTS.admin.password}</b>{' '}
+                                <Button size="sm" variant="outline-dark" onClick={() => dispatch(login(DEMO_ACCOUNTS.admin))}>
+                                    Log in with it
+                                </Button>
+                            </Alert>
+                        )}
+                        {auth.error && <Alert variant="danger">{auth.error}</Alert>}
                         <Form onSubmit={userLogin}>
-                            <Input 
+                            <Input
                                 label="Email"
                                 placeholder="Email"
                                 value={email}
@@ -52,7 +53,7 @@ const Signin = (props) => {
                                 onChange={(e) => setEmail(e.target.value)}
                             />
 
-                            <Input 
+                            <Input
                                 label="Password"
                                 placeholder="Password"
                                 value={password}
@@ -65,7 +66,7 @@ const Signin = (props) => {
                         </Form>
                     </Col>
                 </Row>
-                
+
             </Container>
         </Layout>
     )

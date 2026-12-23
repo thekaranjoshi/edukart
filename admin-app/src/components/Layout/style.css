@@ -8,9 +8,6 @@
     padding-top: 60px;
     box-shadow: inset 0 0 2px gray;
 }
-.sidebar a{
-    display: block;
-}
 .sidebar ul{
     margin: 0;
     padding: 0;
@@ -30,4 +27,47 @@
 .sidebar ul li a.active{
     background: #333;
     color: #fff;
+}
+.content{
+    padding-top: 60px;
+}
+.demoNotice{
+    background: #fff4ce;
+    color: #5c4400;
+    font-size: 12px;
+    padding: 5px 10px;
+    margin: 4px 0 10px;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.demoNotice button{
+    border: 1px solid #b08900;
+    background: transparent;
+    color: #5c4400;
+    border-radius: 3px;
+    font-size: 11px;
+    padding: 1px 8px;
+}
+
+/* on small screens the side menu becomes a bar under the header */
+@media (max-width: 767px) {
+    .sidebar{
+        position: static;
+        padding-top: 60px;
+    }
+    .sidebar ul{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .sidebar ul li a{
+        margin: 4px;
+        border-radius: 5px;
+    }
+    .sidebar + .content{
+        padding-top: 4px;
+    }
 }

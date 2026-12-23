@@ -9,7 +9,7 @@ import { Modal, Button } from "react-bootstrap";
 const NewModal = (props) => {
   return (
     <Modal size={props.size} show={props.show} onHide={props.handleClose}>
-      <Modal.Header closeButton>
+      <Modal.Header closeButton closeVariant="white">
         <Modal.Title>{props.modalTitle}</Modal.Title>
       </Modal.Header>
       <Modal.Body>{props.children}</Modal.Body>
@@ -22,13 +22,12 @@ const NewModal = (props) => {
           ))
         ) : (
           <Button
-            variant="primary"
-            {...props}
+            variant="dark"
             style={{ backgroundColor: "#333" }}
             className="btn-sm"
-            onClick={props.onSubmit}
+            onClick={props.onSubmit || props.handleClose}
           >
-            Save
+            {props.onSubmit ? "Save" : "Close"}
           </Button>
         )}
       </Modal.Footer>
