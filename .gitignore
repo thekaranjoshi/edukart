@@ -1,0 +1,7 @@
+# added for publishing: keep secrets and generated files out of git
+node_modules/
+.env
+.env.*
+!.env.example
+build/
+dist/

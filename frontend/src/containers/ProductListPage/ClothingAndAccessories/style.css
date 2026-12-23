@@ -1,0 +1,24 @@
+.caContainer{
+    width: 250px;
+    float: left;
+    margin-right: 30px;
+    margin-bottom: 30px;
+}
+.caImgContainer{
+    width: 200px;
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+}
+.caImgContainer > img{
+    max-width: 50%;
+    max-height: 300px;
+}
+.caProductName{
+    font-size: 12px;
+    padding: 10px 0;
+}
+.caProductPrice{
+    font-size: 12px;
+    font-weight: 600;
+}
