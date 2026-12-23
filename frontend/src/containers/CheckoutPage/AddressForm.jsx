@@ -90,7 +90,7 @@ const AddressForm = (props) => {
   }
 
   return (
-    <div className="checkoutStep" style={{ background: "#f5faff" }}>
+    <div className="checkoutStep">
       <div className={`checkoutHeader`}>
         <div>
           <span className="stepNumber">+</span>

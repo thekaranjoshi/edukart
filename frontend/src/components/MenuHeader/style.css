@@ -1,9 +1,9 @@
 .menuHeader{
     width: 100%;
-    min-height: 40px;
-    background: #fff;
-    border-bottom: 1px solid #cecece;
-    box-shadow: 0 2px 2px -2px #333;
+    min-height: 44px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow);
 }
 .menuHeader ul{
     list-style: none;
@@ -13,26 +13,39 @@
 .menuHeader > ul{
     display: flex;
     flex-wrap: wrap;
-    margin: 0 50px;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 12px;
     position: relative;
 }
 .menuHeader > ul > li > span{
-    display: block;
-    line-height: 40px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    line-height: 41px;
     cursor: pointer;
-    padding: 0 20px;
-    font-size: 14px;
+    padding: 0 16px;
+    font-size: var(--fs-md);
+    font-weight: 500;
+    border-bottom: 3px solid transparent;
 }
-.menuHeader > ul > li > span:hover{
-    color: #2874f0;
+.menuHeader > ul > li:hover > span,
+.menuHeader > ul > li:focus-within > span{
+    color: var(--brand);
+    border-bottom-color: var(--brand);
 }
 .menuHeader > ul > li > ul{
     position: absolute;
-    background: #fff;
-    left: 0;
-    right: 0;
+    background: var(--surface);
+    top: 100%;
+    left: 12px;
+    right: 12px;
     display: none;
-    border: 1px solid #cecece;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 0 0 var(--radius) var(--radius);
+    box-shadow: var(--shadow-lift);
     z-index: 1020;
 }
 .menuHeader > ul > li:hover ul,
@@ -41,26 +54,33 @@
     flex-wrap: wrap;
 }
 .menuHeader > ul > li > ul > li{
-    margin: 0 20px;
     min-width: 150px;
 }
 .menuHeader > ul > li > ul > li > a{
-    font-weight: bold;
-    display: block;
+    font-weight: 500;
 }
 .menuHeader > ul > li > ul > li a{
-    padding: 8px 0;
+    padding: 9px 14px;
     display: block;
-    font-size: 13px;
-    text-decoration: none;
-    color: #707070;
+    font-size: var(--fs-sm);
+    color: var(--ink);
+    border-radius: var(--radius-sm);
+}
+.menuHeader > ul > li > ul > li a:hover{
+    background: var(--brand-soft);
+    color: var(--brand-dark);
 }
 
 @media (max-width: 900px) {
     .menuHeader > ul{
-        margin: 0;
+        padding: 0 4px;
     }
     .menuHeader > ul > li > span{
-        padding: 0 12px;
+        padding: 0 10px;
+        font-size: var(--fs-sm);
+    }
+    .menuHeader > ul > li > ul{
+        left: 8px;
+        right: 8px;
     }
 }

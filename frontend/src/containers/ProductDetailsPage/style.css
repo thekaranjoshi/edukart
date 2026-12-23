@@ -1,40 +1,45 @@
 .productDescriptionContainer{
     display: flex;
     box-sizing: border-box;
-    padding: 10px;
-    gap: 10px;
-    max-width: 1260px;
-    margin: 0 auto;
+    padding: 20px;
+    gap: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
 }
 .productMedia{
     display: flex;
-    gap: 6px;
-    flex: 0 1 560px;
+    gap: 10px;
+    flex: 0 1 540px;
     min-width: 0;
 }
 .verticalImageStack{
-    width: 67px;
+    width: 66px;
     flex-shrink: 0;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 8px;
 }
 .thumbnail{
-    width: 63px;
-    height: 63px;
-    border: 1px solid #f0f0f0;
-    background: #fff;
-    padding: 0;
+    width: 66px;
+    height: 66px;
+    border: 2px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    padding: 3px;
     overflow: hidden;
     text-align: center;
+    cursor: pointer;
 }
 .thumbnail img{
     max-width: 100%;
     max-height: 100%;
     object-fit: cover;
 }
-.thumbnail:hover{
-    border: 2px solid #2874f0;
+.thumbnail:hover,
+.thumbnail.active{
+    border-color: var(--brand);
 }
 .productDescContainer{
     flex: 1;
@@ -42,19 +47,24 @@
 }
 .productDescImgContainer{
     width: 100%;
-    height: 440px;
+    height: 420px;
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #fff;
-    border: 1px solid #f0f0f0;
-    margin-bottom: 6px;
+    background: #f8f9fd;
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 12px;
 }
 .productDescImgContainer > img{
     width: 100%;
     height: 100%;
     object-fit: contain;
+}
+.productActions{
+    display: flex;
+    gap: 10px;
 }
 .productText{
     flex: 1;
@@ -66,71 +76,96 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    gap: 6px;
 }
 .breed ul li{
     list-style: none;
-    margin-right: 5px;
     display: flex;
     align-items: center;
-    font-size: 12px;
+    gap: 6px;
+    font-size: var(--fs-xs);
+    color: var(--muted);
 }
-.breed ul li a,
-.breed ul li span{
-    text-decoration: none;
-    color: #777;
-    display: inline-block;
-    font-size: 12px;
-    margin: 0 10px;
+.breed ul li a{
+    color: var(--brand);
 }
-.productDetails{
-    margin: 0 10px;
-}
-.productDetails .productTitle{
-    font-size: 18px;
-    color: #212121;
-    font-weight: 400;
-}
-.extraOffer{
-    color: #388e3c;
-    font-size: 12px;
-    margin: 10px 0px;
-    font-weight: 600;
-}
-.priceContainer{
-    align-items: center;
+.productTitle{
+    font-size: var(--fs-xl);
+    font-weight: 700;
+    margin: 16px 0 8px;
+    overflow-wrap: anywhere;
 }
 .price{
-    font-size: 28px;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
+    font-size: var(--fs-2xl);
+    font-weight: 700;
 }
-.descriptionRow{
+.stockBadge{
+    display: inline-block;
+    margin: 8px 0 0;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    background: var(--success-soft);
+    color: var(--success);
+}
+.stockBadge.out{
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+.productFacts{
     display: flex;
     flex-wrap: wrap;
-    gap: 6px 20px;
+    gap: 8px 20px;
+    list-style: none;
+    margin: 18px 0;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    font-size: var(--fs-sm);
+}
+.productFacts li{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.productFacts svg{
+    color: var(--success);
+    font-size: 16px;
 }
 .descriptionLabel{
-    width: 100px;
-    font-size: 12px;
-    color: #878787;
-    font-weight: 600;
+    font-size: var(--fs-md);
+    font-weight: 700;
+    margin: 0 0 6px;
 }
 .descriptionText{
-    flex: 1;
-    min-width: 200px;
-    font-size: 13px;
-    color: #212121;
+    color: var(--muted);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
 }
 
 @media (max-width: 900px) {
     .productDescriptionContainer{
         flex-direction: column;
+        padding: 12px;
+        gap: 18px;
     }
     .productMedia{
         flex-basis: auto;
     }
     .productDescImgContainer{
         height: 300px;
+    }
+}
+@media (max-width: 420px) {
+    .verticalImageStack,
+    .thumbnail{
+        width: 48px;
+    }
+    .thumbnail{
+        height: 48px;
+    }
+    .productActions{
+        flex-direction: column;
     }
 }

@@ -1,124 +1,157 @@
 .header{
     width: 100%;
-    min-height: 56px;
-    background: #2874f0;
+    background: linear-gradient(90deg, var(--brand-dark), var(--brand));
 }
 .subHeader{
-    max-width: 1200px;
+    max-width: 1180px;
     width: 100%;
-    min-height: 56px;
+    min-height: 64px;
     display: flex;
     margin: 0 auto;
-    padding: 0 10px;
+    padding: 0 12px;
     align-items: center;
 }
 
 .logo{
     display: flex;
     align-items: center;
-    margin-right: 40px;
+    margin-right: 28px;
 }
 .logo-text{
-    font-family: sans-serif;
-    font-size: 28px;
+    font-size: var(--fs-xl);
+    font-weight: 700;
     margin: 0;
 }
 .Edukart{
-    color: cornsilk;
+    color: #fff;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
 }
 .Edukart:hover{
     color: #fff;
 }
 .logo .logoimage{
-    width: 34px;
-    height: 34px;
-    border: 1px solid rgba(255,255,255,.6);
-    border-radius: 8px;
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 9px;
 }
 
 .searchWrapper{
-    padding: 0 10px;
-    flex: 0 1 580px;
+    flex: 0 1 540px;
 }
 .searchInputContainer {
     width: 100%;
     position: relative;
     background: #fff;
-    height: 36px;
-    border-radius: 1px;
+    height: 40px;
+    border-radius: 999px;
     overflow: hidden;
     display: flex;
+}
+.searchInputContainer:focus-within{
+    box-shadow: 0 0 0 3px rgba(245, 166, 35, .6);
 }
 .searchInput {
     flex: 1;
     min-width: 0;
     border: 0;
-    height: 36px;
+    height: 40px;
     outline: none;
     box-sizing: border-box;
-    padding: 0 10px;
+    padding: 0 6px 0 18px;
     background: #fff;
+    color: var(--ink);
+    font-size: var(--fs-md);
+}
+.searchInput:focus-visible{
+    outline: none;
 }
 .searchIconContainer {
     display: flex;
-    width: 40px;
+    width: 46px;
     justify-content: center;
     align-items: center;
     border: 0;
     padding: 0;
     background: #fff;
+    color: var(--brand);
+    font-size: 20px;
     cursor: pointer;
+}
+.searchIconContainer:hover{
+    background: var(--brand-soft);
 }
 .rightMenu{
     display: flex;
     flex: 1;
     justify-content: flex-end;
     align-items: center;
+    gap: 20px;
 }
 .loginButton {
-    display: block;
-    width: 100px;
-    height: 30px;
+    height: 36px;
+    padding: 0 22px;
     background: #fff;
     border: 0;
-    text-align: center;
-    line-height: 30px;
-    color: #2874f0;
-    font-weight: 500;
-    font-size: 16px;
+    border-radius: var(--radius-sm);
+    color: var(--brand-dark);
+    font-weight: 700;
+    font-size: var(--fs-md);
     cursor: pointer;
 }
+.loginButton:hover{
+    background: var(--brand-soft);
+}
 .more, .fullName {
-    font-weight: bold;
+    font-weight: 500;
+    font-size: var(--fs-md);
     color: #fff;
     display: flex;
     align-items: center;
     gap: 4px;
-    margin: 0 20px;
-    padding: 0;
+    margin: 0;
+    padding: 6px 4px;
     background: transparent;
     border: 0;
     cursor: pointer;
 }
 .cart {
-    font-weight: bold;
+    font-weight: 500;
     color: #fff;
     display: flex;
     align-items: center;
-    justify-content: center;
-    margin: 0 20px
+    gap: 10px;
+    padding: 6px 4px;
 }
 .cart:hover{
     color: #fff;
 }
+.cartIcon{
+    position: relative;
+    display: flex;
+    font-size: 24px;
+}
+.cartBadge{
+    position: absolute;
+    top: -7px;
+    right: -9px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 9px;
+    background: var(--accent);
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 18px;
+    text-align: center;
+}
 
 .authContainer{
-    color: #212121;
+    color: var(--ink);
     margin: 0 auto;
-    border-radius: 2px;
     width: 700px;
     max-width: 100%;
 }
@@ -129,14 +162,18 @@
 .leftspace{
     width: 40%;
     color: #fff;
-    letter-spacing: 1px;
-    background-image: url('../../images/login-art.svg');
-    background-color: #2874f0;
+    background-image: url('../../images/login-art.svg'), linear-gradient(160deg, var(--brand), var(--brand-dark));
     background-repeat: no-repeat;
-    background-position: center 85%;
-    background-size: 80%;
-    padding: 40px 33px;
+    background-position: center 85%, center;
+    background-size: 80%, cover;
+    padding: 40px 30px;
     box-sizing: border-box;
+}
+.leftspace h2{
+    font-weight: 700;
+}
+.leftspace p{
+    color: #d8ddf5;
 }
 .rightspace{
     display: flex;
@@ -149,53 +186,69 @@
     box-sizing: border-box;
     padding: 0 30px;
     margin: 30px 0;
+    text-align: left;
 }
 .demoAccount{
-    font-size: 12px;
-    background: #f5faff;
-    border: 1px dashed #2874f0;
+    font-size: var(--fs-xs);
+    background: var(--brand-soft);
+    border: 1px dashed var(--brand);
+    border-radius: var(--radius-sm);
     padding: 8px 10px;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
     word-break: break-word;
 }
 
 @media (max-width: 900px) {
     .subHeader{
         flex-wrap: wrap;
-        padding: 6px 8px;
+        padding: 8px 10px 10px;
+        min-height: 56px;
     }
     .logo{
-        margin-right: 8px;
+        margin-right: 6px;
     }
     .logo-text{
-        font-size: 20px;
+        font-size: 19px;
+    }
+    .logo .logoimage{
+        width: 30px;
+        height: 30px;
     }
     .searchWrapper{
         order: 3;
         flex-basis: 100%;
-        padding: 6px 0 0;
+        padding-top: 8px;
+    }
+    .rightMenu{
+        gap: 8px;
     }
     .loginButton{
-        width: 70px;
-        font-size: 14px;
+        padding: 0 12px;
+        height: 32px;
+        font-size: var(--fs-sm);
     }
     .more, .fullName{
-        margin: 0 8px;
-        font-size: 14px;
+        font-size: var(--fs-sm);
+        padding: 4px 2px;
     }
     .fullName{
-        max-width: 110px;
+        max-width: 96px;
         overflow: hidden;
         white-space: nowrap;
     }
     .cart{
-        margin: 0 4px 0 8px;
-        font-size: 14px;
+        gap: 10px;
+        font-size: var(--fs-sm);
     }
     .leftspace{
         display: none;
     }
     .authRow{
         min-height: 420px;
+    }
+}
+@media (max-width: 340px) {
+    .cart span.cartLabel{
+        display: none;
     }
 }

@@ -5,7 +5,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: rgba(0,0,0,.6);
+    background-color: rgba(18, 22, 40, .65);
     z-index: 1040;
     display: flex;
     justify-content: center;
@@ -19,36 +19,43 @@
 .modalContainer{
     min-height: 200px;
     max-height: 90vh;
-    background: #fff;
-    border-radius: 4px;
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lift);
     margin: 0 auto;
     overflow-x: hidden;
     overflow-y: auto;
 }
 .modalClose{
     position: absolute;
-    right: 8px;
-    top: 6px;
+    right: 10px;
+    top: 10px;
     z-index: 2;
-    font-size: 18px;
+    font-size: 14px;
     border: 0;
-    background: rgba(0,0,0,.35);
-    color: #fff;
-    width: 28px;
-    height: 28px;
-    border-radius: 14px;
-    line-height: 28px;
+    background: var(--bg);
+    color: var(--ink);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
     padding: 0;
     cursor: pointer;
+}
+.modalClose:hover{
+    background: var(--line);
 }
 
 /* Material Input */
 .materialInput{
     width: 100%;
-    min-height: 30px;
-    border-bottom: 2px solid #2874f0;
+    min-height: 34px;
+    border-bottom: 2px solid var(--line);
     position: relative;
-    margin-top: 25px;
+    margin-top: 26px;
+    transition: border-color .15s;
+}
+.materialInput:focus-within{
+    border-bottom-color: var(--brand);
 }
 .materialInput input{
     width: 100%;
@@ -58,55 +65,69 @@
     border: none;
     z-index: 1;
     background: transparent;
-    line-height: 30px;
+    line-height: 32px;
+    color: var(--ink);
+}
+.materialInput input:focus-visible{
+    outline: none;
 }
 .materialInput .label{
     position: absolute;
     top: 0;
-    line-height: 30px;
-    color: grey;
+    line-height: 32px;
+    color: var(--muted);
     z-index: 0;
-    font-size: 12px;
-    letter-spacing: 1px;
+    font-size: var(--fs-sm);
     transition: all 0.1s ease-in-out;
 }
 .materialInput .label.focus{
-    top: -20px;
+    top: -22px;
+    font-size: var(--fs-xs);
 }
 .requiredHint{
     position: absolute;
-    font-size: 10px;
-    color: red;
+    font-size: 11px;
+    color: var(--danger);
     font-weight: 500;
 }
 
 /* Material Button */
 .materialButton{
     width: 100%;
-    display: inline-block;
-    padding: 15px;
-    font-size: 15px;
-    background-color: #fb641b;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 15px;
+    font-size: var(--fs-md);
+    font-weight: 700;
+    background-color: var(--brand);
     color: #ffffff;
-    box-shadow: 0 1px 2px 0 rgba(0,0,0,.2);
     border: none;
     cursor: pointer;
-    border-radius: 2px;
+    border-radius: var(--radius-sm);
+    transition: filter .15s, box-shadow .15s;
 }
 .materialButton:hover{
-    box-shadow: 0 4px 6px 0 rgba(0,0,0,.12);
+    filter: brightness(.93);
+    box-shadow: var(--shadow-lift);
 }
 .materialButton:disabled{
-    opacity: .6;
+    opacity: .55;
     cursor: default;
+    box-shadow: none;
+    filter: none;
 }
 .linkButton{
     background: transparent;
     border: 0;
     padding: 0;
-    color: #2874f0;
+    color: var(--brand);
     font-weight: 500;
     cursor: pointer;
+}
+.linkButton:hover{
+    text-decoration: underline;
 }
 
 /* Material dropdown */
@@ -115,21 +136,23 @@
     display: inline-block;
 }
 .firstmenu{
-    padding: 15px 20px;
-    border-bottom: 1px solid #eee;
-    font-size: 12px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--line);
+    font-size: var(--fs-xs);
     font-weight: 500;
     display: flex;
     justify-content: space-between;
+    color: var(--ink);
 }
 .headerDropdownContainer .dropdown{
     right: 50%;
     position: absolute;
-    width: 240px;
-    background: #fff;
+    width: 230px;
+    background: var(--surface);
     transform: translateX(50%);
-    box-shadow: 0 4px 16px 0 rgba(0,0,0,.2);
-    border-radius: 2px;
+    box-shadow: var(--shadow-lift);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
     z-index: 1030;
     padding-top: 0;
     top: calc(100% + 10px);
@@ -152,16 +175,16 @@
     width: 0;
     height: 0;
     position: absolute;
-    border-left: 10px solid transparent;
-    border-right: 10px solid transparent;
-    border-bottom: 10px solid #ffffff;
-    top: -10px;
+    border-left: 9px solid transparent;
+    border-right: 9px solid transparent;
+    border-bottom: 9px solid var(--surface);
+    top: -9px;
     left: 50%;
     transform: translateX(-50%);
 }
 .headerDropdownMenu{
     margin: 0;
-    padding: 0;
+    padding: 6px;
 }
 .headerDropdownMenu li{
     list-style: none;
@@ -173,16 +196,15 @@
     text-align: left;
     background: transparent;
     border: 0;
-    padding: 15px 20px;
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
     box-sizing: border-box;
-    font-size: 14px;
-    border-bottom: 1px solid #eee;
-    color: #212121;
-    text-decoration: none;
+    font-size: var(--fs-md);
+    color: var(--ink);
 }
 .headerDropdownMenu li a:hover,
 .headerDropdownMenu li button:hover{
-    background-color: #f0f0f0;
+    background-color: var(--brand-soft);
     cursor: pointer;
 }
 

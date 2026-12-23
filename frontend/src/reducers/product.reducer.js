@@ -2,6 +2,9 @@ import { productConstants } from "../actions/constants";
 
 const initState = {
   products: [],
+  listSlug: null,
+  listLoading: false,
+  listError: null,
   priceRange: {},
   productsByPrice: {},
   pageRequest: false,
@@ -13,9 +16,24 @@ const initState = {
 
 export default (state = initState, action) => {
   switch (action.type) {
-    case productConstants.GET_PRODUCTS_BY_SLUG:
+    case productConstants.GET_PRODUCTS_BY_SLUG_REQUEST:
       return {
         ...state,
+        listSlug: action.payload.slug,
+        listLoading: true,
+        listError: null,
+        products: [],
+        priceRange: {},
+        productsByPrice: {},
+      };
+    case productConstants.GET_PRODUCTS_BY_SLUG_FAILURE:
+      if (action.payload.slug !== state.listSlug) return state;
+      return { ...state, listLoading: false, listError: action.payload.error };
+    case productConstants.GET_PRODUCTS_BY_SLUG:
+      if (action.payload.slug !== state.listSlug) return state; // an older answer
+      return {
+        ...state,
+        listLoading: false,
         products: action.payload.products,
         priceRange: action.payload.priceRange || {},
         productsByPrice: action.payload.productsByPrice || {},

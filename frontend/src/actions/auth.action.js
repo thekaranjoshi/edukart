@@ -31,6 +31,8 @@ export const login = (credentials) => {
   };
 };
 
+export const clearAuthMessages = () => ({ type: authConstants.CLEAR_AUTH_MESSAGES });
+
 export const isUserLoggedIn = () => {
   return async (dispatch) => {
     const token = session.token();

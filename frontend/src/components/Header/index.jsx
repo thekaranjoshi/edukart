@@ -9,7 +9,7 @@ import {
   DropdownMenu,
 } from "../MaterialUI";
 import { useDispatch, useSelector } from "react-redux";
-import { login, signout, signup as _signup } from "../../actions";
+import { clearAuthMessages, login, signout, signup as _signup } from "../../actions";
 import Cart from "../UI/Cart";
 import { adminUrl, isDemo } from "../../urlConfig";
 import { DEMO_ACCOUNTS } from "../../../../shared/demo/accounts.js";
@@ -67,6 +67,7 @@ const Header = () => {
 
   const openLogin = (register) => {
     document.activeElement?.blur(); // closes the dropdown on touch screens
+    dispatch(clearAuthMessages());
     setSignup(register);
     setLoginModal(true);
   };
@@ -159,8 +160,6 @@ const Header = () => {
                 <MaterialButton
                   type="submit"
                   title={signup ? "Register" : "Login"}
-                  bgColor="#fb641b"
-                  textColor="#ffffff"
                   style={{ margin: "30px 0 12px 0" }}
                 />
                 {isDemo && !signup && (
@@ -181,7 +180,10 @@ const Header = () => {
                   </div>
                 )}
                 {isDemo && signup && <div className="demoAccount">Demo only: do not use a real password.</div>}
-                <button type="button" className="linkButton" onClick={() => setSignup(!signup)}>
+                <button type="button" className="linkButton" onClick={() => {
+                  dispatch(clearAuthMessages());
+                  setSignup(!signup);
+                }}>
                   {signup ? "Already registered? Login" : "New here? Create an account"}
                 </button>
               </form>
@@ -214,7 +216,7 @@ const Header = () => {
               onChange={(e) => setSearch(e.target.value)}
             />
             <button type="submit" className="searchIconContainer" aria-label="Submit search">
-              <IoIosSearch style={{ color: "#2874f0" }} />
+              <IoIosSearch />
             </button>
           </form>
         </div>
@@ -235,7 +237,7 @@ const Header = () => {
           <div>
             <Link to="/cart" className="cart">
               <Cart count={Object.keys(cart.cartItems).length} />
-              <span style={{ margin: "0 10px" }}>Cart</span>
+              <span className="cartLabel">Cart</span>
             </Link>
           </div>
         </div>

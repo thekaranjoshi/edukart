@@ -1,8 +1,23 @@
+.ordersTitle{
+    margin: 10px 0 14px;
+}
+.card.orderCard{
+    display: block;
+    margin: 0 0 10px;
+    transition: box-shadow .15s, border-color .15s;
+}
+.card.orderCard:hover{
+    border-color: #c5ccee;
+    box-shadow: var(--shadow-lift);
+}
 .orderItemContainer{
-    padding: 10px;
+    padding: 14px;
     box-sizing: border-box;
     display: flex;
-    color: #212121;
+    color: var(--ink);
+}
+.orderItemContainer:hover{
+    color: var(--ink);
 }
 .orderImgContainer{
     width: 80px;
@@ -10,30 +25,44 @@
     flex-shrink: 0;
     overflow: hidden;
     text-align: center;
+    background: #f8f9fd;
+    border-radius: var(--radius-sm);
+    padding: 4px;
 }
 .orderImg{
-    max-width: 80px;
-    max-height: 80px;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 .orderRow{
     display: flex;
     flex-wrap: wrap;
     align-content: flex-start;
-    gap: 6px 40px;
+    justify-content: space-between;
+    gap: 6px 30px;
     flex: 1;
     min-width: 0;
-    padding: 0 16px;
+    padding: 0 0 0 16px;
 }
 .orderName{
-    width: 300px;
+    width: 320px;
     max-width: 100%;
-    font-size: 13px;
+    font-weight: 500;
+}
+.orderQty{
+    color: var(--muted);
+    font-size: var(--fs-xs);
+    font-weight: 400;
 }
 .orderPrice{
-    display: flex;
-    align-items: flex-start;
-    font-size: 14px;
+    font-weight: 700;
+    min-width: 80px;
 }
 .orderPayment{
-    font-size: 13px;
+    min-width: 130px;
+    font-size: var(--fs-xs);
+    color: var(--muted);
+}
+.orderPayment > div{
+    margin-top: 4px;
 }

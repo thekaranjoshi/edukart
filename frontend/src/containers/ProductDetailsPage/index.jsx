@@ -3,27 +3,18 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router";
 import { getProductDetailsById } from "../../actions";
 import Layout from "../../components/Layout";
-import { IoIosArrowForward, IoMdCart } from "react-icons/io";
-import { BiRupee } from "react-icons/bi";
+import { IoIosArrowForward, IoIosCheckmarkCircle, IoMdCart } from "react-icons/io";
 import { AiFillThunderbolt } from "react-icons/ai";
 import { MaterialButton, Breed } from "../../components/MaterialUI";
 import "./style.css";
 import { addToCart } from "../../actions";
-import { categoryPath } from "../../helpers/categoryPath";
+import { categoryPath, findCategory } from "../../helpers/categoryPath";
+import { formatPrice } from "../../helpers/format";
 
 /**
  * @author
  * @function ProductDetailsPage
  **/
-
-const findCategory = (categories, id) => {
-  for (const category of categories) {
-    if (category._id === id) return category;
-    const child = findCategory(category.children, id);
-    if (child) return child;
-  }
-  return null;
-};
 
 const ProductDetailsPage = () => {
   const dispatch = useDispatch();
@@ -41,12 +32,15 @@ const ProductDetailsPage = () => {
   if (product._id !== productId) {
     return (
       <Layout>
-        <div className="emptyState">{error || "Loading..."}</div>
+        <div className="emptyState">
+          {!error && <span className="spinner" />}
+          {error || "Loading..."}
+        </div>
       </Layout>
     );
   }
 
-  const category = findCategory(categories, product.category);
+  const category = findCategory(categories, (c) => c._id === product.category);
   const inStock = product.quantity > 0;
   const buy = async (to) => {
     const { _id, name, price } = product;
@@ -57,13 +51,14 @@ const ProductDetailsPage = () => {
 
   return (
     <Layout>
+      <div className="pageWidth">
       <div className="productDescriptionContainer">
         <div className="productMedia">
           <div className="verticalImageStack">
             {product.productPictures.map((thumb, index) => (
               <button
                 type="button"
-                className="thumbnail"
+                className={`thumbnail ${picture === index ? "active" : ""}`}
                 key={index}
                 onClick={() => setPicture(index)}
                 aria-label={`Picture ${index + 1}`}
@@ -78,21 +73,17 @@ const ProductDetailsPage = () => {
             </div>
 
             {/* action buttons */}
-            <div className="flexRow">
+            <div className="productActions">
               <MaterialButton
                 title="ADD TO CART"
-                bgColor="#ff9f00"
-                textColor="#ffffff"
-                style={{ marginRight: "5px" }}
+                bgColor="var(--accent)"
+                textColor="var(--ink)"
                 icon={<IoMdCart />}
                 disabled={!inStock}
                 onClick={() => buy(`/cart`)}
               />
               <MaterialButton
                 title="BUY NOW"
-                bgColor="#fb641b"
-                textColor="#ffffff"
-                style={{ marginLeft: "5px" }}
                 icon={<AiFillThunderbolt />}
                 disabled={!inStock}
                 onClick={() => buy(`/checkout`)}
@@ -112,20 +103,18 @@ const ProductDetailsPage = () => {
           />
           {/* product description */}
           <div className="productDetails">
-            <p className="productTitle">{product.name}</p>
-            <div className="flexRow priceContainer">
-              <span className="price">
-                <BiRupee />
-                {product.price.toLocaleString("en-IN")}
-              </span>
-            </div>
-            <div className={inStock ? "extraOffer" : "formError"}>{inStock ? "In stock" : "Out of stock"}</div>
-            <p className="descriptionRow">
-              <span className="descriptionLabel">Description</span>
-              <span className="descriptionText">{product.description}</span>
-            </p>
+            <h1 className="productTitle">{product.name}</h1>
+            <div className="price">{formatPrice(product.price)}</div>
+            <div className={`stockBadge ${inStock ? "" : "out"}`}>{inStock ? "In stock" : "Out of stock"}</div>
+            <ul className="productFacts">
+              <li><IoIosCheckmarkCircle /> Free delivery</li>
+              <li><IoIosCheckmarkCircle /> Cash on delivery</li>
+            </ul>
+            <h2 className="descriptionLabel">Description</h2>
+            <p className="descriptionText">{product.description}</p>
           </div>
         </div>
+      </div>
       </div>
     </Layout>
   );

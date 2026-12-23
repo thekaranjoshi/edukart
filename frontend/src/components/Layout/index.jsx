@@ -11,13 +11,13 @@ import DemoNotice from '../DemoNotice';
 
 const Layout = (props) => {
   return(
-    <>
+    <div className="shell">
         <DemoNotice />
         <Header />
         <MenuHeader />
-        {props.children}
+        <main className="shellMain">{props.children}</main>
         <Footer />
-    </>
+    </div>
    )
 
  }

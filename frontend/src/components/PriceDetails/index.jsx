@@ -1,5 +1,6 @@
 import React from "react";
 import Card from "../../components/UI/Card";
+import { formatPrice } from "../../helpers/format";
 import "./style.css";
 
 /**
@@ -8,20 +9,20 @@ import "./style.css";
  **/
 
 const PriceDetails = (props) => {
-  const total = `₹${props.totalPrice.toLocaleString("en-IN")}`;
+  const total = formatPrice(props.totalPrice);
   return (
     <div className="priceDetails">
       <Card headerLeft={"Price Details"}>
-        <div style={{ padding: "20px", boxSizing: "border-box" }}>
-          <div className="flexRow sb" style={{ margin: "10px 0" }}>
-            <div>Price ({props.totalItem} items)</div>
+        <div className="priceRows">
+          <div className="priceRow">
+            <div>Price ({props.totalItem} {props.totalItem === 1 ? "item" : "items"})</div>
             <div>{total}</div>
           </div>
-          <div className="flexRow sb" style={{ margin: "10px 0" }}>
+          <div className="priceRow">
             <div>Delivery Charges</div>
-            <div>FREE</div>
+            <div className="priceFree">FREE</div>
           </div>
-          <div className="flexRow sb" style={{ margin: "10px 0" }}>
+          <div className="priceRow priceTotal">
             <div>Total Amount</div>
             <div>{total}</div>
           </div>

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router";
 import "./style.css";
 
@@ -8,6 +8,13 @@ import "./style.css";
  **/
 
 const Modal = (props) => {
+  useEffect(() => {
+    if (!props.visible) return;
+    const onKey = (e) => e.key === "Escape" && props.onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [props.visible, props.onClose]);
+
   if (!props.visible) {
     return null;
   }

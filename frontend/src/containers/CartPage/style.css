@@ -1,8 +1,8 @@
 .cartContainer{
     display: flex;
-    max-width: 1260px;
-    margin: 15px auto;
-    padding: 0 10px;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 16px 12px 0;
     gap: 16px;
     justify-content: space-between;
     align-items: flex-start;
@@ -15,16 +15,22 @@
 .cartFooter{
     width: 100%;
     display: flex;
-    background: #ffffff;
     justify-content: flex-end;
-    box-shadow: 0 0 10px 10px #eee;
-    padding: 10px;
+    padding: 14px 20px;
     box-sizing: border-box;
+}
+.cartFooter > div{
+    width: 260px;
 }
 
 @media (max-width: 900px) {
     .cartContainer{
         flex-direction: column;
         align-items: stretch;
+    }
+}
+@media (max-width: 420px) {
+    .cartFooter > div{
+        width: 100%;
     }
 }

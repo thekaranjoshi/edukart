@@ -7,6 +7,7 @@ import CartItem from "./CartItem";
 import { addToCart, getCartItems, removeCartItem } from "../../actions";
 import PriceDetails from "../../components/PriceDetails";
 import { cartTotals } from "../../helpers/cartTotals";
+import { IoIosCart } from "react-icons/io";
 
 import "./style.css";
 import { MaterialButton } from "../../components/MaterialUI";
@@ -68,21 +69,22 @@ const CartPage = (props) => {
         <Card headerLeft={`My Cart`} className="cartMain">
           {items.length === 0 ? (
             <div className="emptyState">
+              <IoIosCart className="emptyIcon" />
               <p>Your cart is empty.</p>
-              <Link to="/">Continue shopping</Link>
+              <Link to="/" className="buttonLink">Continue shopping</Link>
             </div>
           ) : (
             <>
               {items}
               <div className="cartFooter">
-                <div style={{ width: "250px" }}>
+                <div>
                   <MaterialButton title="PLACE ORDER" onClick={() => navigate(`/checkout`)} />
                 </div>
               </div>
             </>
           )}
         </Card>
-        <PriceDetails {...cartTotals(cartItems)} />
+        {items.length > 0 && <PriceDetails {...cartTotals(cartItems)} />}
       </div>
     </Layout>
   );

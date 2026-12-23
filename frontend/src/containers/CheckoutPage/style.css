@@ -4,90 +4,103 @@
 }
 .checkoutStep{
     box-sizing: border-box;
-    background: #fff;
-    box-shadow: 0 1px 1px 0px rgba(0, 0, 0, 0.2);
-    margin-bottom: 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+    overflow: hidden;
 }
 .checkoutHeader{
     width: 100%;
     box-sizing: border-box;
-    padding: 10px 20px;
+    padding: 12px 20px;
 }
 .checkoutHeader.active{
-    background: #2874f0;
+    background: var(--brand);
 }
 .checkoutHeader .stepNumber{
     display: inline-block;
+    width: 26px;
+    height: 26px;
+    line-height: 26px;
+    border-radius: 50%;
     text-align: center;
-    background: #eee;
-    color: #2874f0;
-    border-radius: 3px;
-    font-size: 12px;
-    box-sizing: border-box;
-    padding: 3px 7px;
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-size: var(--fs-sm);
+    font-weight: 700;
 }
 .checkoutHeader.active .stepNumber{
     background: #fff;
 }
 .stepTitle{
     display: inline-block;
-    font-size: 14px;
-    font-weight: 500;
-    color: #878787;
-    margin-left: 15px;
+    font-size: var(--fs-md);
+    font-weight: 700;
+    color: var(--muted);
+    margin-left: 14px;
 }
 .checkoutHeader.active .stepTitle{
     color: #fff;
 }
 .loggedInId{
-    font-size: 12px;
-    padding: 6px 0 10px 60px;
+    font-size: var(--fs-sm);
+    padding: 8px 20px 14px 60px;
+    overflow-wrap: anywhere;
 }
 .checkoutLogin{
-    max-width: 360px;
+    max-width: 380px;
     padding: 0 20px 20px 60px;
 }
 
 .addressContainer{
     box-sizing: border-box;
-    padding: 20px;
-    background: #f5faff;
+    padding: 18px 20px;
+    border-top: 1px solid var(--line);
+}
+.addressContainer:has(input:checked){
+    background: var(--brand-soft);
+}
+.addressContainer input[type="radio"]{
+    accent-color: var(--brand);
 }
 .addressinfo{
     padding-left: 15px;
     box-sizing: border-box;
     width: 100%;
+    min-width: 0;
 }
 .addressDetail{
     display: flex;
     justify-content: space-between;
     width: 100%;
     box-sizing: border-box;
-    padding-bottom: 20px;
-    font-weight: 600;
-    font-family: 'Roboto';
-    font-size: 12px;
-    color: #333;
+    padding-bottom: 8px;
+    font-weight: 700;
+    font-size: var(--fs-sm);
 }
 .addressType{
     display: inline-block;
     margin: 0 10px;
     text-transform: uppercase;
-    background: #eee;
+    background: var(--line);
     font-weight: 500;
-    padding: 1px 5px;
+    padding: 1px 6px;
     font-size: 10px;
-    border-radius: 2px;
-    color: #777777;
+    border-radius: 4px;
+    color: var(--muted);
 }
 .fullAddress{
-    font-size: 12px;
-    letter-spacing: 1px;
-    line-height: 18px;
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+    color: var(--muted);
+    overflow-wrap: anywhere;
 }
 .stepCompleted{
-    padding: 6px 0 20px 60px;
-    font-size: 12px;
+    padding: 8px 20px 16px 60px;
+    font-size: var(--fs-sm);
+    overflow-wrap: anywhere;
 }
 .addressFormBody{
     padding: 0 60px 20px;
@@ -106,7 +119,7 @@
     flex-wrap: wrap;
     gap: 10px;
     justify-content: space-between;
-    padding: 20px;
+    padding: 16px 20px;
     align-items: center;
 }
 

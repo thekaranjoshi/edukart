@@ -1,9 +1,10 @@
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { getProductsBySlug } from "../../../actions";
-import { Link } from "react-router";
-import Card from "../../../components/UI/Card";
-import Price from "../../../components/UI/Price";
+import ProductGrid from "../../../components/ProductGrid";
+import { findCategory } from "../../../helpers/categoryPath";
+import { formatPrice } from "../../../helpers/format";
+import "../style.css";
 
 /**
  * @author
@@ -12,9 +13,13 @@ import Price from "../../../components/UI/Price";
 
 const ProductStore = ({ slug }) => {
   const product = useSelector((state) => state.product);
+  const categories = useSelector((state) => state.category.categories);
   const priceRange = product.priceRange;
   const dispatch = useDispatch();
-  const name = slug.replace(/-[a-f0-9]{6}$/, "").replace(/-/g, " ");
+  const name =
+    findCategory(categories, (c) => c.slug === slug)?.name ||
+    slug.replace(/-[a-f0-9]{6}$/, "").replace(/-/g, " ");
+  const loading = product.listSlug !== slug || product.listLoading;
 
   useEffect(() => {
     dispatch(getProductsBySlug(slug));
@@ -22,36 +27,21 @@ const ProductStore = ({ slug }) => {
 
   const ranges = Object.entries(product.productsByPrice).filter(([, list]) => list.length > 0);
 
-  return (
-    <>
-      {ranges.length === 0 && <div className="emptyState">No products here yet.</div>}
-      {ranges.map(([key, list]) => (
-        <Card
-          key={key}
-          headerLeft={
-            <span style={{ textTransform: "capitalize" }}>
-              {name} {key.startsWith("above") ? "above" : "under"} ₹{priceRange[key]?.toLocaleString("en-IN")}
-            </span>
-          }
-          style={{ width: "auto", margin: "16px 10px" }}
-        >
-          <div className="storeRow">
-            {list.map((item) => (
-              <Link key={item._id} to={`/${item.slug}/${item._id}/p`} className="productContainer">
-                <div className="productImgContainer">
-                  <img src={item.productPictures[0]?.img} alt="" />
-                </div>
-                <div className="productInfo">
-                  <div style={{ margin: "10px 0" }}>{item.name}</div>
-                  <Price value={item.price} />
-                </div>
-              </Link>
-            ))}
-          </div>
-        </Card>
-      ))}
-    </>
-  );
+  const renderRanges = () => {
+    if (loading) return <div className="emptyState"><span className="spinner" />Loading...</div>;
+    if (product.listError) return <div className="emptyState">{product.listError}</div>;
+    if (ranges.length === 0) return <div className="emptyState">No products here yet.</div>;
+    return ranges.map(([key, list]) => (
+      <section key={key} className="priceBand">
+        <h3 className="sectionTitle">
+          {name} {key.startsWith("above") ? "above" : "under"} {formatPrice(priceRange[key])}
+        </h3>
+        <ProductGrid products={list} />
+      </section>
+    ));
+  };
+
+  return <div className="pageWidth">{renderRanges()}</div>;
 };
 
 export default ProductStore;

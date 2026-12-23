@@ -18,6 +18,8 @@ const initState = {
 
 export default (state = initState, action) => {
   switch (action.type) {
+    case authConstants.CLEAR_AUTH_MESSAGES:
+      return { ...state, error: null, message: "" };
     case authConstants.LOGIN_REQUEST:
       return { ...state, authenticating: true, error: null, message: "" };
     case authConstants.LOGIN_SUCCESS:

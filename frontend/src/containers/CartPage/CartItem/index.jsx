@@ -1,4 +1,5 @@
 import React from "react";
+import { formatPrice } from "../../../helpers/format";
 import "./style.css";
 
 /**
@@ -11,34 +12,30 @@ const CartItem = (props) => {
 
   return (
     <div className="cartItemContainer">
-      <div className="flexRow">
-        <div className="cartProImgContainer">
-          <img src={img} alt={""} />
-        </div>
-        <div className="cartItemDetails">
-          <div>
-            <p>{name}</p>
-            <p>Rs. {price}</p>
-          </div>
-          <div>Delivery in 3 - 5 days</div>
-        </div>
+      <div className="cartProImgContainer">
+        <img src={img} alt={""} />
       </div>
-      <div style={{ display: "flex", margin: "5px 0" }}>
-        {/* quantity control */}
-        <div className="quantityControl">
-          <button type="button" aria-label="Less" disabled={qty <= 1} onClick={() => props.onQuantityDec(_id)}>
-            -
-          </button>
-          <input value={qty} readOnly aria-label="Quantity" />
-          <button type="button" aria-label="More" onClick={() => props.onQuantityInc(_id)}>
-            +
-          </button>
+      <div className="cartItemDetails">
+        <div className="cartItemName">{name}</div>
+        <div className="cartItemPrice">{formatPrice(price)}</div>
+        <div className="cartItemNote">Delivery in 3 - 5 days</div>
+        <div className="cartItemActions">
+          {/* quantity control */}
+          <div className="quantityControl">
+            <button type="button" aria-label="Less" disabled={qty <= 1} onClick={() => props.onQuantityDec(_id)}>
+              -
+            </button>
+            <input value={qty} readOnly aria-label="Quantity" />
+            <button type="button" aria-label="More" onClick={() => props.onQuantityInc(_id)}>
+              +
+            </button>
+          </div>
+          {props.onRemoveCartItem && (
+            <button type="button" className="cartActionBtn" onClick={() => props.onRemoveCartItem(_id)}>
+              Remove
+            </button>
+          )}
         </div>
-        {props.onRemoveCartItem && (
-          <button type="button" className="cartActionBtn" onClick={() => props.onRemoveCartItem(_id)}>
-            Remove
-          </button>
-        )}
       </div>
     </div>
   );

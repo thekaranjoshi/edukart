@@ -1,13 +1,14 @@
+.campaign .carousel .slide img{
+    border-radius: var(--radius);
+}
 .pageTiles{
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin: 10px 0;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    margin: 14px 0 0;
+    gap: 14px;
 }
 .card.pageTile{
-    width: 370px;
-    max-width: 100%;
+    width: 100%;
     overflow: hidden;
 }
 .pageTile img{

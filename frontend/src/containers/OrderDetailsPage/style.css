@@ -4,27 +4,32 @@
     box-sizing: border-box;
 }
 .delTitle{
-    font-size: 15px;
-    font-weight: 500;
+    font-size: var(--fs-md);
+    font-weight: 700;
     margin-bottom: 10px;
 }
 .delName{
-    font-size: 12px;
+    font-size: var(--fs-sm);
     font-weight: 500;
+    overflow-wrap: anywhere;
 }
 .delAddress{
-    font-size: 12px;
-    margin: 10px 0;
+    font-size: var(--fs-sm);
+    color: var(--muted);
+    margin: 8px 0;
+    overflow-wrap: anywhere;
 }
 .delPhoneNumber{
-    font-size: 12px;
+    font-size: var(--fs-sm);
     font-weight: 500;
 }
 .delAdrDetails{
+    flex: 1 1 280px;
     padding: 20px;
-    border-right: 1px solid #eee;
+    border-right: 1px solid var(--line);
 }
 .delMoreActionContainer{
+    flex: 1 1 240px;
     padding: 20px;
 }
 
@@ -34,7 +39,7 @@
     flex-wrap: wrap;
     align-items: center;
     padding: 20px;
-    margin: 10px 0;
+    margin: 0 0 12px;
     gap: 16px;
 }
 .delItemImgContainer{
@@ -42,70 +47,79 @@
     height: 75px;
     overflow: hidden;
     text-align: center;
+    flex-shrink: 0;
+    background: #f8f9fd;
+    border-radius: var(--radius-sm);
+    padding: 4px;
 }
 .delItemImgContainer > img{
-    max-width: 100%;
-    max-height: 100%;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
 }
 .delTrack{
     flex: 1 1 280px;
-    padding: 30px 30px 40px;
+    padding: 30px 34px 40px;
 }
 
 .orderTrack{
     width: 100%;
-    max-width: 400px;
+    max-width: 440px;
     display: flex;
 }
 .orderStatus{
     width: 33.33%;
-    height: 3px;
-    background: #777;
+    height: 4px;
+    background: var(--line);
     position: relative;
-    font-size: 12px;
+    font-size: var(--fs-xs);
 }
 .orderStatus.active{
-    background: #26A541;
+    background: var(--success);
 }
 .orderStatus:last-child{
     width: 0;
 }
 .orderStatus .point{
-    width: 10px;
-    height: 10px;
+    width: 14px;
+    height: 14px;
     position: absolute;
-    border-radius: 5px;
-    background-color: #777;
-    top: -3px;
+    left: -2px;
+    border-radius: 7px;
+    background-color: #c3c8d6;
+    top: -5px;
 }
 .orderStatus .point.active{
-    background-color: #26A541;
+    background-color: var(--success);
+    box-shadow: 0 0 0 4px var(--success-soft);
 }
 .orderInfo{
-    height: 60px;
+    height: 66px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
     position: absolute;
-    top: -26px;
+    top: -30px;
+    left: 5px;
     transform: translateX(-50%);
     white-space: nowrap;
 }
 
 .delItemName{
-    font-size: 12px;
+    font-size: var(--fs-sm);
+    font-weight: 500;
 }
 
 .orderInfo .status{
-    color: #777;
+    color: var(--muted);
     text-transform: capitalize;
     font-weight: bold;
 }
 
 .orderInfo .date{
     font-size: 10px;
+    color: var(--muted);
 }
 .delItem{
     display: flex;
@@ -119,5 +133,18 @@
     overflow-wrap: anywhere;
 }
 .orderStatus.active .status{
-    color: #26A541;
+    color: var(--success);
+}
+
+@media (max-width: 600px) {
+    .delAdrDetails{
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+    }
+    .card.delItemCard{
+        padding: 14px;
+    }
+    .delTrack{
+        padding: 30px 24px 40px;
+    }
 }

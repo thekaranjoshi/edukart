@@ -5,6 +5,7 @@ import { getOrder } from "../../actions";
 import Layout from "../../components/Layout";
 import Card from "../../components/UI/Card";
 import Price from "../../components/UI/Price";
+import { formatAddress, formatDate, formatPrice } from "../../helpers/format";
 
 import "./style.css";
 
@@ -25,17 +26,6 @@ const OrderDetailsPage = () => {
     }
   }, [orderId, auth.authenticate]);
 
-  const formatDate = (date) => {
-    if (date) {
-      const d = new Date(date);
-      return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
-    }
-    return "";
-  };
-
-  const formatDate2 = (date) =>
-    date ? new Date(date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "";
-
   if (orderDetails?._id !== orderId) {
     return (
       <Layout>
@@ -49,14 +39,14 @@ const OrderDetailsPage = () => {
   return (
     <Layout>
       <div className="pageWidth">
-        <Card style={{ margin: "10px 0" }}>
+        <Card style={{ marginBottom: 12 }}>
           <div className="delAdrContainer">
             <div className="delAdrDetails">
               <div className="delTitle">Delivery Address</div>
               {address ? (
                 <>
                   <div className="delName">{address.name}</div>
-                  <div className="delAddress">{address.address}</div>
+                  <div className="delAddress">{formatAddress(address)}</div>
                   <div className="delPhoneNumber">Phone number {address.mobileNumber}</div>
                 </>
               ) : (
@@ -66,7 +56,7 @@ const OrderDetailsPage = () => {
             <div className="delMoreActionContainer">
               <div className="delTitle">Order</div>
               <div className="delName">{orderDetails.orderId}</div>
-              <div className="delAddress">Total ₹{orderDetails.totalAmount.toLocaleString("en-IN")} (cash on delivery)</div>
+              <div className="delAddress">Total {formatPrice(orderDetails.totalAmount)} (cash on delivery)</div>
             </div>
           </div>
         </Card>
@@ -97,10 +87,9 @@ const OrderDetailsPage = () => {
                 ))}
               </div>
             </div>
-            <div style={{ fontWeight: "500", fontSize: 14 }}>
-              {orderDetails.orderStatus[3]?.isCompleted &&
-                `Delivered on ${formatDate2(orderDetails.orderStatus[3].date)}`}
-            </div>
+            {orderDetails.orderStatus[3]?.isCompleted && (
+              <div className="statusPill">Delivered on {formatDate(orderDetails.orderStatus[3].date)}</div>
+            )}
           </Card>
         ))}
       </div>

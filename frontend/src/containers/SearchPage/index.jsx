@@ -31,7 +31,7 @@ const SearchPage = () => {
 
   const renderResults = () => {
     if (!query) return message("Type a product or category name in the search box.");
-    if (result?.query !== query) return message("Searching...");
+    if (result?.query !== query) return message(<><span className="spinner" />Searching...</>);
     if (result.error) return message(result.error);
     if (result.products.length === 0) {
       return message(`No products match "${query}". Try a shorter word or a category such as "Audio".`);
@@ -49,7 +49,7 @@ const SearchPage = () => {
 
   return (
     <Layout>
-      <div className="searchPage">{renderResults()}</div>
+      <div className="searchPage pageWidth">{renderResults()}</div>
     </Layout>
   );
 };

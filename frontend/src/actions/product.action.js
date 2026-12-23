@@ -3,11 +3,12 @@ import { productConstants } from "./constants";
 
 export const getProductsBySlug = (slug) => {
     return async dispatch => {
+        dispatch({ type: productConstants.GET_PRODUCTS_BY_SLUG_REQUEST, payload: { slug } });
         try {
             const res = await axios.get(`/products/${encodeURIComponent(slug)}`);
-            dispatch({ type: productConstants.GET_PRODUCTS_BY_SLUG, payload: res.data });
+            dispatch({ type: productConstants.GET_PRODUCTS_BY_SLUG, payload: { ...res.data, slug } });
         } catch (error) {
-            dispatch({ type: productConstants.GET_PRODUCTS_BY_SLUG, payload: { products: [] } });
+            dispatch({ type: productConstants.GET_PRODUCTS_BY_SLUG_FAILURE, payload: { slug, error: errorMessage(error) } });
         }
     }
 }

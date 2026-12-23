@@ -13,6 +13,7 @@ import Card from "../../components/UI/Card";
 import CartPage from "../CartPage";
 import AddressForm from "./AddressForm";
 import { cartTotals } from "../../helpers/cartTotals";
+import { formatAddress } from "../../helpers/format";
 import { isDemo } from "../../urlConfig";
 import { DEMO_ACCOUNTS } from "../../../../shared/demo/accounts.js";
 
@@ -99,13 +100,11 @@ const Address = ({
                 <Anchor
                   name="EDIT"
                   onClick={() => enableAddressEditForm(adr)}
-                  style={{ fontWeight: "500", color: "#2874f0" }}
+                  style={{ fontWeight: "700", color: "var(--brand)" }}
                 />
               )}
             </div>
-            <div className="fullAddress">
-              {adr.address} <br /> {`${adr.state} - ${adr.pinCode}`}
-            </div>
+            <div className="fullAddress">{formatAddress(adr)}</div>
             {adr.selected && (
               <MaterialButton
                 title="DELIVER HERE"
@@ -210,7 +209,9 @@ const CheckoutPage = () => {
             body={
               <>
                 {confirmAddress ? (
-                  <div className="stepCompleted">{`${selectedAddress.name} ${selectedAddress.address} - ${selectedAddress.pinCode}`}</div>
+                  <div className="stepCompleted">
+                    <b>{selectedAddress.name}</b> {formatAddress(selectedAddress)}
+                  </div>
                 ) : (
                   auth.authenticate &&
                   address.map((adr) => (
@@ -248,7 +249,9 @@ const CheckoutPage = () => {
               orderSummary ? (
                 <CartPage onlyCartItems={true} />
               ) : orderConfirmation ? (
-                <div className="stepCompleted">{Object.keys(cart.cartItems).length} items</div>
+                <div className="stepCompleted">
+                  {Object.keys(cart.cartItems).length} {Object.keys(cart.cartItems).length === 1 ? "product" : "products"}
+                </div>
               ) : null
             }
           />
@@ -289,7 +292,7 @@ const CheckoutPage = () => {
         </div>
 
         {/* Price Component */}
-        <PriceDetails {...cartTotals(cart.cartItems)} />
+        {!empty && <PriceDetails {...cartTotals(cart.cartItems)} />}
       </div>
     </Layout>
   );

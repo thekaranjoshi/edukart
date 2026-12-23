@@ -1,6 +1,26 @@
 .priceDetails{
     width: 100%;
-    max-width: 380px;
+    max-width: 360px;
+}
+.priceRows{
+    padding: 8px 20px 14px;
+}
+.priceRow{
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+}
+.priceFree{
+    color: var(--success);
+    font-weight: 700;
+}
+.priceTotal{
+    margin-top: 6px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line);
+    font-size: var(--fs-lg);
+    font-weight: 700;
 }
 @media (max-width: 900px) {
     .priceDetails{

@@ -1,11 +1,10 @@
 import React from "react";
-import { BiRupee } from "react-icons/bi";
 import { Link } from "react-router";
-import Card from "../UI/Card";
+import { formatPrice } from "../../helpers/format";
 import "./style.css";
 
 const ProductGrid = ({ products }) => (
-  <Card className="caGrid">
+  <div className="caGrid">
     {products.map((product) => (
       <div className="caContainer" key={product._id}>
         <Link to={`/${product.slug}/${product._id}/p`}>
@@ -13,14 +12,11 @@ const ProductGrid = ({ products }) => (
             <img src={product.productPictures[0]?.img} alt={product.name} />
           </div>
           <div className="caProductName">{product.name}</div>
-          <div className="caProductPrice">
-            <BiRupee />
-            {product.price.toLocaleString("en-IN")}
-          </div>
+          <div className="caProductPrice">{formatPrice(product.price)}</div>
         </Link>
       </div>
     ))}
-  </Card>
+  </div>
 );
 
 export default ProductGrid;

@@ -25,7 +25,7 @@ const ProductPage = ({ cid }) => {
     }
 
     return (
-        <div className="pageWidth">
+        <div className="pageWidth campaign">
             <h3>{page.title}</h3>
             {page.banners.length > 0 && (
                 <Carousel showThumbs={false} showStatus={false} infiniteLoop>
