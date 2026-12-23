@@ -1,116 +1,97 @@
-const Category = require("../models/category");
+const crypto = require("crypto");
 const slugify = require("slugify");
-const shortid = require("shortid");
-const env = require("dotenv");
-env.config();
+const Category = require("../models/category");
+const { badRequest, id, text, HttpError } = require("../common-middleware/validate");
+const { storeImages } = require("../common-middleware/upload");
+
+const TYPES = ["", "store", "product", "page"];
 
 function createCategories(categories, parentId = null) {
-  const categoryList = [];
-  let category;
-  if (parentId == null) {
-    category = categories.filter((cat) => cat.parentId == undefined);
-  } else {
-    category = categories.filter((cat) => cat.parentId == parentId);
-  }
+  const children =
+    parentId == null
+      ? categories.filter((cat) => !cat.parentId)
+      : categories.filter((cat) => cat.parentId == parentId);
 
-  for (let cate of category) {
-    categoryList.push({
-      _id: cate._id,
-      name: cate.name,
-      slug: cate.slug,
-      categoryImage: cate.categoryImage,
-      parentId: cate.parentId,
-      type: cate.type,
-      children: createCategories(categories, cate._id),
-    });
-  }
+  return children.map((cate) => ({
+    _id: cate._id,
+    name: cate.name,
+    slug: cate.slug,
+    categoryImage: cate.categoryImage,
+    parentId: cate.parentId,
+    type: cate.type,
+    children: createCategories(categories, cate._id),
+  }));
+}
+exports.createCategories = createCategories;
 
-  return categoryList;
+const makeSlug = (name) =>
+  `${slugify(name, { lower: true, strict: true }) || "category"}-${crypto.randomBytes(3).toString("hex")}`;
+
+// a parent must exist and must not be the category itself or one of its children
+async function checkParent(parentId, categoryId) {
+  id(parentId, "parent category");
+  let current = parentId;
+  const seen = new Set();
+  while (current && !seen.has(current)) {
+    if (current === categoryId) throw badRequest("A category cannot be placed inside itself");
+    seen.add(current);
+    const parent = await Category.findById(current).select("parentId");
+    if (!parent) throw badRequest("Parent category not found");
+    current = parent.parentId;
+  }
 }
 
-exports.addCategory = (req, res) => {
-  const categoryObj = {
-    name: req.body.name,
-    slug: `${slugify(req.body.name)}-${shortid.generate()}`,
-    createdBy: req.user._id,
-  };
-
-  if (req.file) {
-    categoryObj.categoryImage = `${process.env.URL}${process.env.PORT}`+"/public/" + req.file.filename;
-  }
+exports.addCategory = async (req, res) => {
+  const name = text(req.body?.name, "Category name", { max: 60 });
+  const categoryObj = { name, slug: makeSlug(name), createdBy: req.user._id };
 
   if (req.body.parentId) {
+    await checkParent(req.body.parentId);
     categoryObj.parentId = req.body.parentId;
   }
+  if (req.file) {
+    [categoryObj.categoryImage] = await storeImages([req.file]);
+  }
 
-  const cat = new Category(categoryObj);
-  cat.save((error, category) => {
-    if (error) return res.status(400).json({ error });
-    if (category) {
-      return res.status(201).json({ category });
-    }
-  });
+  const category = await Category.create(categoryObj);
+  res.status(201).json({ category });
 };
 
-exports.getCategories = (req, res) => {
-  Category.find({}).exec((error, categories) => {
-    if (error) return res.status(400).json({ error });
-    if (categories) {
-      const categoryList = createCategories(categories);
-      res.status(200).json({ categoryList });
-    }
-  });
+exports.getCategories = async (req, res) => {
+  const categories = await Category.find({});
+  res.status(200).json({ categoryList: createCategories(categories) });
 };
 
 exports.updateCategories = async (req, res) => {
-  const { _id, name, parentId, type } = req.body;
-  const updatedCategories = [];
-  if (name instanceof Array) {
-    for (let i = 0; i < name.length; i++) {
-      const category = {
-        name: name[i],
-        type: type[i],
-      };
-      if (parentId[i] !== "") {
-        category.parentId = parentId[i];
-      }
+  const list = (value) => (Array.isArray(value) ? value : [value]);
+  const ids = list(req.body?._id);
+  const names = list(req.body?.name);
+  const parentIds = list(req.body?.parentId);
+  const types = list(req.body?.type);
+  if (ids.length > 100) throw badRequest("Too many categories");
 
-      const updatedCategory = await Category.findOneAndUpdate(
-        { _id: _id[i] },
-        category,
-        { new: true }
-      );
-      updatedCategories.push(updatedCategory);
+  const updatedCategories = [];
+  for (let i = 0; i < ids.length; i++) {
+    const categoryId = id(ids[i], "category id");
+    const type = types[i] || "";
+    if (!TYPES.includes(type)) throw badRequest("Invalid category type");
+
+    const update = { name: text(names[i], "Category name", { max: 60 }), type };
+    if (parentIds[i]) {
+      await checkParent(parentIds[i], categoryId);
+      update.parentId = parentIds[i];
     }
-    return res.status(201).json({ updateCategories: updatedCategories });
-  } else {
-    const category = {
-      name,
-      type,
-    };
-    if (parentId !== "") {
-      category.parentId = parentId;
-    }
-    const updatedCategory = await Category.findOneAndUpdate({ _id }, category, {
-      new: true,
-    });
-    return res.status(201).json({ updatedCategory });
+    const updated = await Category.findOneAndUpdate({ _id: categoryId }, update, { returnDocument: "after" });
+    if (!updated) throw new HttpError(404, "Category not found");
+    updatedCategories.push(updated);
   }
+  res.status(201).json({ updateCategories: updatedCategories });
 };
 
 exports.deleteCategories = async (req, res) => {
-  const { ids } = req.body.payload;
-  const deletedCategories = [];
-  for (let i = 0; i < ids.length; i++) {
-    const deleteCategory = await Category.findOneAndDelete({
-      _id: ids[i]._id,
-    });
-    deletedCategories.push(deleteCategory);
-  }
-
-  if (deletedCategories.length == ids.length) {
-    res.status(201).json({ message: "Categories removed" });
-  } else {
-    res.status(400).json({ message: "Something went wrong" });
-  }
+  const ids = req.body?.payload?.ids;
+  if (!Array.isArray(ids) || ids.length === 0 || ids.length > 100) throw badRequest("Nothing selected");
+  const categoryIds = ids.map((item) => id(item?._id, "category id"));
+  await Category.deleteMany({ _id: { $in: categoryIds } });
+  res.status(201).json({ message: "Categories removed" });
 };

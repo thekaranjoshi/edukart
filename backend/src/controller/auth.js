@@ -1,77 +1,50 @@
-const User = require("../models/user");
+const crypto = require("crypto");
 const jwt = require("jsonwebtoken");
-const bcrypt = require("bcrypt");
-const shortid = require("shortid");
+const bcrypt = require("bcryptjs");
+const User = require("../models/user");
+const config = require("../config");
+const { badRequest } = require("../common-middleware/validate");
 
-const generateJwtToken = (_id, role) => {
-  return jwt.sign({ _id, role }, process.env.JWT_SECRET, {
-    expiresIn: "1d",
+const generateJwtToken = (_id, role) =>
+  jwt.sign({ _id, role }, config.jwtSecret, { expiresIn: "1d", algorithm: "HS256" });
+
+// the same message for a wrong email and a wrong password
+const INVALID = "Invalid email or password";
+
+const publicUser = ({ _id, firstName, lastName, email, role, fullName, username }) => ({
+  _id,
+  firstName,
+  lastName,
+  email,
+  role,
+  fullName,
+  username,
+});
+
+// shared by user and admin sign in
+async function signInAs(roles, req, res) {
+  const user = await User.findOne({ email: req.body.email.toLowerCase() }).select("+hash_password");
+  if (!user || !(await user.authenticate(req.body.password)) || !roles.includes(user.role)) {
+    return res.status(400).json({ error: INVALID, message: INVALID });
+  }
+  res.status(200).json({ token: generateJwtToken(user._id, user.role), user: publicUser(user) });
+}
+
+exports.signup = async (req, res) => {
+  const { firstName, lastName, password } = req.body;
+  const email = req.body.email.toLowerCase();
+  if (await User.exists({ email })) throw badRequest("User already registered");
+
+  // the role is never taken from the request: sign up always creates a shopper
+  await User.create({
+    firstName,
+    lastName,
+    email,
+    hash_password: await bcrypt.hash(password, 10),
+    username: crypto.randomBytes(8).toString("hex"),
   });
+  res.status(201).json({ message: "User Created Succesfully..!" });
 };
 
-exports.signup = (req, res) => {
-  User.findOne({ email: req.body.email }).exec(async (error, user) => {
-    if (user)
-      return res.status(400).json({
-        error: "User already registered",
-      });
-
-    const { firstName, lastName, email, password } = req.body;
-    const hash_password = await bcrypt.hash(password, 10);
-    const _user = new User({
-      firstName,
-      lastName,
-      email,
-      hash_password,
-      username: shortid.generate(),
-    });
-
-    _user.save((error, user) => {
-      if (error) {
-        return res.status(400).json({
-          message: "Something went wrong",
-        });
-      }
-
-      if (user) {
-        // const token = generateJwtToken(user._id, user.role);
-        // const { _id, firstName, lastName, email, role, fullName } = user;
-        return res.status(201).json({
-          message: "User Created Succesfully..!",
-        });
-      }
-    });
-  });
-};
-
-exports.signin = (req, res) => {
-  User.findOne({ email: req.body.email }).exec(async (error, user) => {
-    if (error) return res.status(400).json({ error });
-    if (user) {
-      const isPassword = await user.authenticate(req.body.password);
-      if (isPassword && user.role === "user") {
-        // const token = jwt.sign(
-        //   { _id: user._id, role: user.role },
-        //   process.env.JWT_SECRET,
-        //   { expiresIn: "1d" }
-        // );
-        const token = generateJwtToken(user._id, user.role);
-        const { _id, firstName, lastName, email, role, fullName, username } = user;
-        res.status(200).json({
-          token,
-          user: { _id, firstName, lastName, email, role, fullName, username },
-        });
-      } else if(isPassword && user.role === "admin"){
-        return res.status(400).json({
-          message: "Admin not allowed in user login!!!",
-        });
-      }else {
-        return res.status(400).json({
-          message: "Something went wrong",
-        });
-      }
-    } else {
-      return res.status(400).json({ message: "Something went wrong" });
-    }
-  });
-};
+exports.signin = (req, res) => signInAs(["user"], req, res);
+exports.signInAs = signInAs;

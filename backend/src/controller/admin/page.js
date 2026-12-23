@@ -1,52 +1,38 @@
 const Page = require("../../models/page");
+const Category = require("../../models/category");
+const { badRequest, id, text, HttpError } = require("../../common-middleware/validate");
+const { storeImages } = require("../../common-middleware/upload");
 
-exports.createPage = (req, res) => {
-  const { banners, products } = req.files;
-  if (banners && banners.length > 0) {
-    req.body.banners = banners.map((banner, index) => ({
-      img: `http://localhost:2000/public/${banner.filename}`,
-      navigateTo: `/bannerClicked?categoryId=${req.body.category}&type=${req.body.type}`,
-    }));
-  }
-  if (products && products.length > 0) {
-    req.body.products = products.map((product, index) => ({
-      img: `http://localhost:2000/public/${product.filename}`,
-      navigateTo: `/productClicked?categoryId=${req.body.category}&type=${req.body.type}`,
-    }));
-  }
+exports.createPage = async (req, res) => {
+  const category = id(req.body?.category, "category");
+  const page = {
+    title: text(req.body.title, "Title", { max: 100 }),
+    description: text(req.body.description, "Description", { max: 500 }),
+    category,
+    createdBy: req.user._id,
+  };
+  if (!(await Category.exists({ _id: category }))) throw badRequest("Category not found");
 
-  req.body.createdBy = req.user._id;
+  const banners = req.files?.banners ?? [];
+  const products = req.files?.products ?? [];
+  // check every file before writing any of them
+  const urls = await storeImages([...banners, ...products]);
+  const toEntries = (list) => list.map((img) => ({ img, navigateTo: "" }));
+  if (banners.length) page.banners = toEntries(urls.slice(0, banners.length));
+  if (products.length) page.products = toEntries(urls.slice(banners.length));
 
-  Page.findOne({ category: req.body.category }).exec((error, page) => {
-    if (error) return res.status(400).json({ error });
-    if (page) {
-      Page.findOneAndUpdate({ category: req.body.category }, req.body).exec(
-        (error, updatedPage) => {
-          if (error) return res.status(400).json({ error });
-          if (updatedPage) {
-            return res.status(201).json({ page: updatedPage });
-          }
-        }
-      );
-    } else {
-      const page = new Page(req.body);
-
-      page.save((error, page) => {
-        if (error) return res.status(400).json({ error });
-        if (page) {
-          return res.status(201).json({ page });
-        }
-      });
-    }
+  const saved = await Page.findOneAndUpdate({ category }, page, {
+    upsert: true,
+    returnDocument: "after",
+    runValidators: true,
   });
+  res.status(201).json({ page: saved });
 };
 
-exports.getPage = (req, res) => {
+exports.getPage = async (req, res) => {
   const { category, type } = req.params;
-  if (type === "page") {
-    Page.findOne({ category: category }).exec((error, page) => {
-      if (error) return res.status(400).json({ error });
-      if (page) return res.status(200).json({ page });
-    });
-  }
+  if (type !== "page") throw new HttpError(404, "Page not found");
+  const page = await Page.findOne({ category: id(category, "category") }).select("-createdBy");
+  if (!page) throw new HttpError(404, "Page not found");
+  res.status(200).json({ page });
 };

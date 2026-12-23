@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360">
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#0369a1"/></linearGradient></defs>
+<rect x="0" y="0" width="1200" height="360" rx="0" fill="url(#g)" />
+<text x="90" y="170" font-family="Arial, sans-serif" font-size="68" font-weight="700" fill="#ffffff">Library Days</text>
+<text x="94" y="232" font-family="Arial, sans-serif" font-size="30" fill="#e2e8f0">Everything for a long study session</text>
+<rect x="790" y="90" width="45" height="220" rx="6" fill="#f59e0b" />
+<rect x="845" y="110" width="45" height="200" rx="6" fill="#ef4444" />
+<rect x="900" y="130" width="45" height="180" rx="6" fill="#22c55e" />
+<rect x="955" y="90" width="45" height="220" rx="6" fill="#e2e8f0" />
+<rect x="1010" y="110" width="45" height="200" rx="6" fill="#a78bfa" />
+<rect x="1065" y="130" width="45" height="180" rx="6" fill="#38bdf8" />
+<rect x="760" y="308" width="380" height="16" rx="6" fill="#134e4a" />
+</svg>

@@ -5,25 +5,9 @@ const {
   updateCategories,
   deleteCategories,
 } = require("../controller/category");
-const {
-  requireSignin,
-  adminMiddleware
-} = require("../common-middleware");
+const { requireSignin, adminMiddleware } = require("../common-middleware");
+const { upload } = require("../common-middleware/upload");
 const router = express.Router();
-const shortid = require("shortid");
-const path = require("path");
-const multer = require("multer");
-
-const storage = multer.diskStorage({
-  destination: function (req, file, cb) {
-    cb(null, path.join(path.dirname(__dirname), "uploads"));
-  },
-  filename: function (req, file, cb) {
-    cb(null, shortid.generate() + "-" + file.originalname);
-  },
-});
-
-const upload = multer({ storage });
 
 router.post(
   "/category/create",
@@ -37,7 +21,7 @@ router.post(
   "/category/update",
   requireSignin,
   adminMiddleware,
-  upload.array("categoryImage"),
+  upload.none(),
   updateCategories
 );
 router.post(

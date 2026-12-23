@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+<rect x="0" y="0" width="800" height="400" rx="0" fill="#dcfce7" />
+<text x="50" y="215" font-family="Arial, sans-serif" font-size="52" font-weight="700" fill="#14532d">Desk setup</text>
+<rect x="480" y="250" width="260" height="20" rx="8" fill="#166534" />
+<rect x="500" y="270" width="16" height="70" rx="0" fill="#166534" />
+<rect x="704" y="270" width="16" height="70" rx="0" fill="#166534" />
+<rect x="540" y="150" width="140" height="90" rx="10" fill="#22c55e" />
+<rect x="600" y="238" width="20" height="14" rx="0" fill="#166534" />
+</svg>

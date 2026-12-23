@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+<rect x="0" y="0" width="600" height="600" rx="0" fill="#f8fafc" />
+<ellipse cx="300" cy="520" rx="200" ry="18" fill="#000" opacity="0.08"/>
+<rect x="175" y="150" width="46" height="280" rx="16" fill="#2563eb" />
+<path d="M175 430 L198 500 L221 430 Z" fill="#cbd5e1" />
+<path d="M189 472 L198 500 L207 472 Z" fill="#2563eb" />
+<rect x="175" y="150" width="46" height="46" rx="16" fill="#0f172a" />
+<rect x="209" y="170" width="8" height="120" rx="4" fill="#e2e8f0" />
+<rect x="245" y="150" width="46" height="280" rx="16" fill="#111827" />
+<path d="M245 430 L268 500 L291 430 Z" fill="#cbd5e1" />
+<path d="M259 472 L268 500 L277 472 Z" fill="#111827" />
+<rect x="245" y="150" width="46" height="46" rx="16" fill="#0f172a" />
+<rect x="279" y="170" width="8" height="120" rx="4" fill="#e2e8f0" />
+<rect x="315" y="150" width="46" height="280" rx="16" fill="#dc2626" />
+<path d="M315 430 L338 500 L361 430 Z" fill="#cbd5e1" />
+<path d="M329 472 L338 500 L347 472 Z" fill="#dc2626" />
+<rect x="315" y="150" width="46" height="46" rx="16" fill="#0f172a" />
+<rect x="349" y="170" width="8" height="120" rx="4" fill="#e2e8f0" />
+<rect x="385" y="150" width="46" height="280" rx="16" fill="#16a34a" />
+<path d="M385 430 L408 500 L431 430 Z" fill="#cbd5e1" />
+<path d="M399 472 L408 500 L417 472 Z" fill="#16a34a" />
+<rect x="385" y="150" width="46" height="46" rx="16" fill="#0f172a" />
+<rect x="419" y="170" width="8" height="120" rx="4" fill="#e2e8f0" />
+</svg>

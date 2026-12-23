@@ -1,0 +1,42 @@
+{
+  "categories": [
+    { "key": "electronics", "name": "Electronics", "type": "" },
+    { "key": "tablets", "name": "Study Tablets", "parent": "electronics", "type": "store", "image": "tablet-10" },
+    { "key": "audio", "name": "Audio", "parent": "electronics", "type": "product", "image": "headphones" },
+    { "key": "calculators", "name": "Calculators", "parent": "electronics", "type": "product", "image": "calculator" },
+    { "key": "stationery", "name": "Stationery", "type": "" },
+    { "key": "notebooks", "name": "Notebooks", "parent": "stationery", "type": "product", "image": "notebooks" },
+    { "key": "pens", "name": "Pens and Markers", "parent": "stationery", "type": "product", "image": "gel-pens" },
+    { "key": "campus", "name": "Campus Life", "type": "" },
+    { "key": "bags", "name": "Bags and Bottles", "parent": "campus", "type": "product", "image": "backpack" },
+    { "key": "lamps", "name": "Study Lamps", "parent": "campus", "type": "product", "image": "lamp" },
+    { "key": "exam", "name": "Exam Season", "parent": "campus", "type": "page", "image": "journal" }
+  ],
+  "products": [
+    { "key": "slate-7", "name": "Orbit Slate 7", "category": "tablets", "price": 4499, "quantity": 30, "images": ["tablet-7", "tablet-back"], "description": "A light 7 inch tablet for reading notes and e-books between classes." },
+    { "key": "slate-8", "name": "Orbit Slate 8", "category": "tablets", "price": 8999, "quantity": 25, "images": ["tablet-8", "tablet-back"], "description": "8 inch tablet with all-day battery for recorded lectures and revision." },
+    { "key": "slate-10", "name": "Orbit Slate 10", "category": "tablets", "price": 13999, "quantity": 18, "images": ["tablet-10", "tablet-back"], "description": "10 inch screen with room for a textbook and your notes side by side." },
+    { "key": "slate-10-plus", "name": "Orbit Slate 10 Plus", "category": "tablets", "price": 18499, "quantity": 14, "images": ["tablet-10-plus", "tablet-back"], "description": "More memory and pen support for diagrams and handwritten notes." },
+    { "key": "slate-11", "name": "Orbit Slate 11 Pro", "category": "tablets", "price": 26999, "quantity": 9, "images": ["tablet-11", "tablet-back"], "description": "Fast 11 inch tablet for coding practice, design work and presentations." },
+    { "key": "slate-12", "name": "Orbit Slate 12 Max", "category": "tablets", "price": 34999, "quantity": 6, "images": ["tablet-12", "tablet-back"], "description": "The largest Orbit screen, with a keyboard-ready frame for project season." },
+    { "key": "hushwave", "name": "Hushwave Headphones", "category": "audio", "price": 2499, "quantity": 20, "images": ["headphones"], "description": "Padded over-ear headphones that keep a noisy hostel room out of your head." },
+    { "key": "pebble", "name": "Pebble Earbuds", "category": "audio", "price": 1299, "quantity": 40, "images": ["earbuds"], "description": "Small wireless earbuds with a charging case for the daily commute." },
+    { "key": "deskdrum", "name": "Deskdrum Speaker", "category": "audio", "price": 1799, "quantity": 15, "images": ["speaker"], "description": "A compact speaker for group study and project demos." },
+    { "key": "tally-100", "name": "Tally Sci 100 Calculator", "category": "calculators", "price": 699, "quantity": 60, "images": ["calculator"], "description": "Scientific calculator with the functions an engineering student reaches for." },
+    { "key": "tally-500", "name": "Tally Graph 500 Calculator", "category": "calculators", "price": 3299, "quantity": 12, "images": ["calculator-graph"], "description": "Graphing calculator with a large display for plotting functions." },
+    { "key": "ruled-set", "name": "Ruled Notebook Set of 3", "category": "notebooks", "price": 249, "quantity": 100, "images": ["notebooks"], "description": "Three ruled notebooks with sturdy covers, one for each core subject." },
+    { "key": "dot-journal", "name": "Dot Grid Journal", "category": "notebooks", "price": 399, "quantity": 45, "images": ["journal"], "description": "Dot grid pages for sketches, flowcharts and weekly planning." },
+    { "key": "gel-pens", "name": "Gel Pen Pack of 4", "category": "pens", "price": 149, "quantity": 150, "images": ["gel-pens"], "description": "Smooth gel pens in four colours." },
+    { "key": "highlighters", "name": "Highlighter Set of 3", "category": "pens", "price": 199, "quantity": 80, "images": ["highlighters"], "description": "Chisel-tip highlighters that do not bleed through thin pages." },
+    { "key": "backpack", "name": "Campus Backpack", "category": "bags", "price": 1499, "quantity": 35, "images": ["backpack"], "description": "A roomy backpack with a padded laptop sleeve and front pocket." },
+    { "key": "bottle", "name": "Steel Study Bottle", "category": "bags", "price": 499, "quantity": 70, "images": ["bottle"], "description": "Leak-proof steel bottle that fits the backpack side pocket." },
+    { "key": "glow-lamp", "name": "Glow Desk Lamp", "category": "lamps", "price": 899, "quantity": 22, "images": ["lamp"], "description": "Adjustable desk lamp with a warm light for late revision." }
+  ],
+  "page": {
+    "category": "exam",
+    "title": "Exam Season",
+    "description": "Sample campaign page",
+    "banners": ["banner-exam", "banner-library"],
+    "tiles": ["tile-notes", "tile-audio", "tile-desk"]
+  }
+}
