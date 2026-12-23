@@ -7,6 +7,7 @@ const {
   getProductDetailsById,
   deleteProductById,
   getProducts,
+  searchProducts,
 } = require("../controller/product");
 const router = express.Router();
 
@@ -17,6 +18,7 @@ router.post(
   upload.array("productPicture"),
   createProduct
 );
+router.get("/search", searchProducts);
 router.get("/products/:slug", getProductsBySlug);
 router.get("/product/:productId", getProductDetailsById);
 router.delete(

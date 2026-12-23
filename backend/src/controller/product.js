@@ -55,6 +55,29 @@ exports.getProductsBySlug = async (req, res) => {
   });
 };
 
+const SEARCH_LIMIT = 40;
+
+// products whose name, category, or parent category contains the text
+exports.searchProducts = async (req, res) => {
+  const query = text(req.query.q, "Search text", { max: 60, required: false }).replace(/\p{Cc}/gu, "").trim();
+  if (!query) return res.status(200).json({ products: [], more: false });
+
+  // the text is matched literally, never as a regular expression written by the caller
+  const pattern = new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
+  const categories = await Category.find({}).select("_id name parentId");
+  const matched = new Set(categories.filter((c) => pattern.test(c.name)).map((c) => String(c._id)));
+  for (let size = -1; size !== matched.size; ) {
+    size = matched.size;
+    categories.forEach((c) => matched.has(c.parentId) && matched.add(String(c._id)));
+  }
+
+  const products = await Product.find({ $or: [{ name: pattern }, { category: { $in: [...matched] } }] })
+    .select("_id name slug price productPictures")
+    .sort({ name: 1, _id: 1 })
+    .limit(SEARCH_LIMIT + 1);
+  res.status(200).json({ products: products.slice(0, SEARCH_LIMIT), more: products.length > SEARCH_LIMIT });
+};
+
 exports.getProductDetailsById = async (req, res) => {
   const product = await Product.findById(id(req.params.productId, "product id")).select(PUBLIC_FIELDS);
   if (!product) throw new HttpError(404, "Product not found");

@@ -33,6 +33,7 @@ All products and images are invented. No real payments are taken and nothing is 
 
 **Shop**
 - Browse by category menu: product grids, price-band store pages and campaign pages with banners
+- Search by product or category name (up to 40 results)
 - Product page with image carousel and "Buy now"
 - Cart that works before login and moves into your account when you log in
 - Sign up and log in
@@ -47,7 +48,7 @@ All products and images are invented. No real payments are taken and nothing is 
 
 **There is no seller panel.** There are shopper accounts and admin accounts, and every admin sees all products and orders.
 
-**Not built:** search, online payment, product editing, reviews and ratings, wishlist, email, password reset.
+**Not built:** online payment, product editing, reviews and ratings, wishlist, email, password reset.
 
 ## Stack
 

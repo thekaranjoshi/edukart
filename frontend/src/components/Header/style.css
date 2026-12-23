@@ -67,6 +67,10 @@
     width: 40px;
     justify-content: center;
     align-items: center;
+    border: 0;
+    padding: 0;
+    background: #fff;
+    cursor: pointer;
 }
 .rightMenu{
     display: flex;

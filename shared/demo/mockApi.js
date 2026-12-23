@@ -248,7 +248,7 @@ async function signIn(db, body, roles) {
 
 // ---------- routes ----------
 
-async function handle(db, method, path, body, token) {
+async function handle(db, method, path, body, token, query) {
   let match;
   const route = (m, pattern) => method === m && (match = path.match(pattern));
   const auth = (roles) => currentUser(db, token, roles);
@@ -269,6 +269,20 @@ async function handle(db, method, path, body, token) {
 
   if (route("get", /^category\/getcategory$/i)) return [200, { categoryList: tree(db.categories) }];
 
+  if (route("get", /^search$/i)) {
+    const wanted = text(query.q, "Search text", { max: 60, required: false }).replace(/\p{Cc}/gu, "").trim().toLowerCase();
+    if (!wanted) return [200, { products: [], more: false }];
+    const matches = (value) => value.toLowerCase().includes(wanted);
+    const matched = new Set(db.categories.filter((c) => matches(c.name)).map((c) => c._id));
+    for (let size = -1; size !== matched.size; ) {
+      size = matched.size;
+      db.categories.forEach((c) => matched.has(c.parentId) && matched.add(c._id));
+    }
+    const products = db.products
+      .filter((p) => matches(p.name) || matched.has(p.category))
+      .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+    return [200, { products: products.slice(0, 40), more: products.length > 40 }];
+  }
   if (route("get", /^products\/([^/]+)$/i)) {
     const category = db.categories.find((c) => c.slug === match[1]);
     if (!category) fail("Category not found", 404);
@@ -501,7 +515,7 @@ export default async function mockAdapter(config) {
   let status, data;
   try {
     const db = await load();
-    [status, data] = await handle(db, method, path, body, token);
+    [status, data] = await handle(db, method, path, body, token, config.params || {});
     save(db);
   } catch (error) {
     if (!(error instanceof HttpError)) console.error(error);

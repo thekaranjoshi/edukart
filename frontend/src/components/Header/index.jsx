@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import "./style.css";
-import { Link } from "react-router";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
 import { IoIosArrowDown, IoIosSearch } from "react-icons/io";
 import {
   Modal,
@@ -31,6 +31,24 @@ const Header = () => {
 
   // state cart value
   const cart = useSelector((state) => state.cart);
+
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const [searchParams] = useSearchParams();
+  const searched = pathname === "/search" ? searchParams.get("q") || "" : "";
+  const [search, setSearch] = useState(searched);
+
+  useEffect(() => {
+    setSearch(searched);
+  }, [searched]);
+
+  const submitSearch = (e) => {
+    e.preventDefault();
+    const q = search.trim();
+    if (!q) return;
+    document.activeElement?.blur(); // hides the on-screen keyboard
+    navigate(`/search?${new URLSearchParams({ q })}`);
+  };
 
   const userSignup = async () => {
     const user = { firstName, lastName, email, password };
@@ -183,14 +201,22 @@ const Header = () => {
         </div>
         {/* logo ends here */}
 
-        {/* search component (layout only, searching is not built yet) */}
+        {/* search component */}
         <div className="searchWrapper">
-          <div className="searchInputContainer">
-            <input className="searchInput" placeholder="Search is not built yet" disabled aria-label="Search" />
-            <div className="searchIconContainer">
+          <form className="searchInputContainer" role="search" onSubmit={submitSearch}>
+            <input
+              type="search"
+              className="searchInput"
+              placeholder="Search for products and categories"
+              aria-label="Search"
+              maxLength={60}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+            <button type="submit" className="searchIconContainer" aria-label="Submit search">
               <IoIosSearch style={{ color: "#2874f0" }} />
-            </div>
-          </div>
+            </button>
+          </form>
         </div>
         {/* search component ends here */}
 

@@ -10,6 +10,7 @@ import CartPage from "./containers/CartPage";
 import CheckoutPage from "./containers/CheckoutPage";
 import OrderPage from "./containers/OrderPage";
 import OrderDetailsPage from "./containers/OrderDetailsPage";
+import SearchPage from "./containers/SearchPage";
 import { isDemo } from "./urlConfig";
 
 // GitHub Pages only serves files, so the demo keeps the route after a "#"
@@ -35,6 +36,7 @@ function App() {
       <Router {...routerProps}>
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/search" element={<SearchPage />} />
           <Route path="/cart" element={<CartPage />} />
           <Route path="/checkout" element={<CheckoutPage />} />
           <Route path="/account" element={<Navigate to="/account/orders" replace />} />
