@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node ./src/index.server.js",
     "dev": "node --watch ./src/index.server.js",
-    "seed": "node ./src/seed.js"
+    "seed": "node ./src/seed.js",
+    "seed:sample": "node ./src/seed.js --sample"
   },
   "keywords": [
     "Edukart",
